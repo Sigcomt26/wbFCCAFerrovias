@@ -30,8 +30,11 @@
   const altEl  = $('#loaderAlt');
   const sunEl  = $('#sunGlow');
   const mtnFar = $('#mtnFar'), mtnNear = $('#mtnNear');
-  // Subpáginas (data-loader="short"): carga más corta para no repetir los 3.4 s en cada clic
-  const MIN_TIME = reduceMotion ? 300 : (document.body.dataset.loader === 'short' ? 1700 : 3400);
+  // El splash se muestra solo en la primera carga de la sesión; al navegar entre páginas se omite
+  // (la clase no-splash la pone un script inline en el <head> para evitar parpadeos).
+  const skipSplash = document.documentElement.classList.contains('no-splash');
+  try { sessionStorage.setItem('splashSeen', '1'); } catch (e) {}
+  const MIN_TIME = skipSplash ? 1 : (reduceMotion ? 300 : 3400);
   const NS = 'http://www.w3.org/2000/svg';
   let pageLoaded = false;
   window.addEventListener('load', () => (pageLoaded = true));
@@ -99,8 +102,8 @@
     if (heroVideo && !reduceMotion) { heroVideo.currentTime = 0; heroVideo.play().catch(() => {}); }
     loader.classList.add('is-done');
     document.body.classList.remove('is-loading');
-    setTimeout(() => { document.body.classList.add('is-ready'); startReveals(); }, 350);
-    setTimeout(() => loader.classList.add('is-gone'), 1600);
+    setTimeout(() => { document.body.classList.add('is-ready'); startReveals(); }, skipSplash ? 0 : 350);
+    setTimeout(() => loader.classList.add('is-gone'), skipSplash ? 0 : 1600);
   }
 
   /* ---------------------------------------------------------
