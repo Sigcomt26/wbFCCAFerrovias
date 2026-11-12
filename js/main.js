@@ -30,7 +30,8 @@
   const altEl  = $('#loaderAlt');
   const sunEl  = $('#sunGlow');
   const mtnFar = $('#mtnFar'), mtnNear = $('#mtnNear');
-  const MIN_TIME = reduceMotion ? 300 : 3400;
+  // Subpáginas (data-loader="short"): carga más corta para no repetir los 3.4 s en cada clic
+  const MIN_TIME = reduceMotion ? 300 : (document.body.dataset.loader === 'short' ? 1700 : 3400);
   const NS = 'http://www.w3.org/2000/svg';
   let pageLoaded = false;
   window.addEventListener('load', () => (pageLoaded = true));
@@ -79,7 +80,7 @@
   const t0 = performance.now();
   let last = t0;
   (function tick(now) {
-    const dt = Math.min(now - last, 50); last = now;
+    const dt = Math.max(0, Math.min(now - last, 50)); last = now;   // nunca negativo: el 1.er frame de rAF puede ser anterior a t0
     const t = Math.min((now - t0) / MIN_TIME, 1);
     const p = pageLoaded ? ease(t) : Math.min(ease(t), .96);   // no llega a 100 hasta que cargue todo
     travel += dt * (0.00035 + p * 0.0007);                     // el tren acelera al subir
@@ -241,12 +242,15 @@
     return `M${x0 + tl} ${y0} H${x1 - tr} A${tr} ${tr} 0 0 1 ${x1} ${y0 + tr} V${y1 - br} A${br} ${br} 0 0 1 ${x1 - br} ${y1} ` +
            `H${x0 + bl} A${bl} ${bl} 0 0 1 ${x0} ${y1 - bl} V${y0 + tl} A${tl} ${tl} 0 0 1 ${x0 + tl} ${y0} Z`;
   }
-  const fitStrokes = () => $$('.qcard').forEach(card => {
-    const path = $('.qcard__stroke path', card);
+  // Ajusta el borde SVG a cada card; los radios se leen del CSS (.qcard y .pcard de Proyectos)
+  const fitStrokes = () => $$('.qcard, .pcard').forEach(card => {
+    const path = $('.qcard__stroke path, .pcard__stroke path', card);
     const w = card.offsetWidth, h = card.offsetHeight;
     if (!path || !w) return;
-    path.setAttribute('d', cardPath(w, h, 46, 8, 54, 8));
+    const cs = getComputedStyle(card), r = p => parseFloat(cs[p]) || 0;
+    path.setAttribute('d', cardPath(w, h, r('borderTopLeftRadius'), r('borderTopRightRadius'), r('borderBottomRightRadius'), r('borderBottomLeftRadius')));
   });
+  window.FVCA = { fitStrokes, startReveals };   // lo usa proyectos.js tras pintar/ordenar las cards
   fitStrokes();
   addEventListener('resize', fitStrokes);
   document.fonts?.ready.then(fitStrokes);

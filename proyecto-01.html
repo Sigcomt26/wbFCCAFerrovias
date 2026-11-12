@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reglamento de acceso a la infraestructura · Proyecto 01 · Ferrovías</title>
+  <meta name="description" content="Proyecto 01: Reglamento de acceso a la infraestructura de la concesionaria FVCA S.A." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/proyectos.css?v=1" />
+</head>
+<body class="is-loading" data-loader="short">
+
+  <!-- Símbolos SVG reutilizables: isotipo "rieles" provisional (reemplazar por el logo oficial) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#bb2d24" />
+      <path d="M17 38 L21.5 10 M31 38 L26.5 10" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" />
+      <path d="M15.5 32 H32.5 M17.5 24 H30.5 M19.5 16 H28.5" stroke="#f4c400" stroke-width="2.6" stroke-linecap="round" />
+    </symbol>
+  </svg>
+
+  <!-- ====================================================== -->
+  <!-- PANTALLA DE CARGA: rieles en perspectiva + barra        -->
+  <!-- ====================================================== -->
+  <div class="loader" id="loader" aria-live="polite" aria-label="Cargando">
+    <div class="loader__curtain"></div>
+    <div class="loader__content">
+      <div class="rails" aria-hidden="true">
+        <!-- Escena: amanecer andino, montañas en capas y vía en perspectiva.
+             Los durmientes y los hitos se generan y mueven desde main.js -->
+        <svg viewBox="0 0 400 300" class="scene">
+          <defs>
+            <radialGradient id="sunG"><stop offset="0" stop-color="#f4c400" stop-opacity=".95"/><stop offset=".45" stop-color="#f4c400" stop-opacity=".32"/><stop offset="1" stop-color="#f4c400" stop-opacity="0"/></radialGradient>
+            <linearGradient id="fadeX" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <mask id="fadeM" maskUnits="userSpaceOnUse" x="-80" y="0" width="560" height="300"><rect x="-80" y="0" width="560" height="300" fill="url(#fadeX)"/></mask>
+            <linearGradient id="gndG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe5d6"/><stop offset="1" stop-color="#faf5ee"/></linearGradient>
+          </defs>
+          <circle id="sunGlow" cx="200" cy="116" r="30" fill="url(#sunG)" />
+          <g mask="url(#fadeM)"><g id="mtnFar"><polygon fill="rgba(187,45,36,.10)" points="-80,130 10,98 52,114 104,76 150,108 196,90 244,110 296,68 338,106 384,82 480,130"/></g>
+          <g id="mtnNear"><polygon fill="rgba(187,45,36,.2)" points="-80,130 4,114 56,126 108,98 152,124 200,118 252,124 300,96 346,126 392,106 480,130"/></g>
+          <rect x="-80" y="130" width="560" height="170" fill="url(#gndG)" />
+          <line x1="-80" y1="130" x2="480" y2="130" stroke="rgba(51,33,30,.12)" /></g>
+          <g id="posts"></g>
+          <g id="sleepers" stroke="#ba5a53" stroke-linecap="round"></g>
+          <polygon fill="#bb2d24" points="199,130 201,130 64,300 36,300"/>
+          <polygon fill="#bb2d24" points="199,130 201,130 364,300 336,300"/>
+          <polygon fill="rgba(255,255,255,.35)" points="199.4,130 200.2,130 80,300 74,300"/>
+          <polygon fill="rgba(255,255,255,.35)" points="199.8,130 200.6,130 326,300 320,300"/>
+        </svg>
+      </div>
+
+      <div class="loader__brand">
+        <svg class="loader__mark"><use href="#mark" /></svg>
+        <div class="loader__word" aria-label="Ferrovías Central Andina">
+          <span class="lw" id="loaderWord"></span>
+          <small>Central Andina S.A.</small>
+        </div>
+      </div>
+
+      <div class="loader__gauge">
+        <div class="loader__alt"><span id="loaderAlt">0</span> m s. n. m.</div>
+        <div class="loader__bar"><i id="loaderBar"></i></div>
+        <div class="loader__scale"><span>Lima · 150 m</span><span>Galera · 4,781 m</span></div>
+      </div>
+      <div class="loader__count"><span id="loaderPct">0</span><em>%</em></div>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN (misma estructura que el inicio) -->
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html" aria-label="Ferrovías Central Andina — Inicio">
+      <svg class="brand__mark"><use href="#mark" /></svg>
+      <span><strong>Ferrovías</strong><small>Central Andina S.A.</small></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#quienes-somos">¿Quiénes somos?</a>
+      <a href="index.html#historia">Historia</a>
+      <a href="index.html#galeria">Galería</a>
+      <div class="dropdown">
+        <button class="dropdown__btn is-active" aria-haspopup="true">Publicaciones
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></button>
+        <div class="dropdown__panel">
+          <a href="proyectos.html" aria-current="page">Proyectos</a><a href="#">Contratos</a><a href="#">Reglamentos aprobados</a>
+          <a href="#">Tarifarios</a><a href="#">Modificaciones</a><a href="#">Convocatorias</a>
+        </div>
+      </div>
+      <a href="index.html#usuario">Info al usuario</a>
+      <a href="#" class="btn btn--primary btn--sm menu__cta">Libro de Reclamaciones</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- Banner con 3 slides -->
+    <section class="pbanner" id="pbanner" aria-roledescription="carrusel" aria-label="Imágenes del proyecto">
+      <div class="pslide" data-cap="Locomotora recorriendo la sierra central"><img src="assets/locomotora-fcca.jpg" alt="Locomotora recorriendo la sierra central" /></div>
+      <div class="pslide" data-cap="Tren FCCA entrando a Lima"><img src="assets/ruta-lima.jpg" alt="Locomotora FCCA entrando a Lima" /></div>
+      <div class="pslide" data-cap="Coches en ruta por los Andes"><img src="assets/coche-clasico-1.jpg" alt="Tren con coches clásicos en ruta por los Andes" /></div>
+      <div class="pbanner__shade"></div>
+
+      <div class="container pbanner__inner">
+        <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><i>/</i><a href="proyectos.html">Proyectos</a><i>/</i><b>Proyecto 01</b></nav>
+        <h1 class="pbanner__title">Reglamento de acceso a la <em>infraestructura</em> de la concesionaria FVCA S.A.</h1>
+        <div class="pchips">
+          <span class="pchip" style="--st:#e0a100">En consulta</span>
+          <span class="pchip pchip--plain">18 feb 2020</span>
+          <span class="pchip pchip--plain">Prioridad alta</span>
+          <span class="pchip pchip--plain">Proyecto 01 / 13</span>
+        </div>
+      </div>
+
+      <div class="pctrl">
+        <p class="pcap" id="pCap" aria-live="polite"></p>
+        <div class="pcount"><b id="pCur">01</b> / <span id="pTot">03</span></div>
+        <div class="parrows">
+          <button id="pPrev" aria-label="Slide anterior"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button id="pNext" aria-label="Slide siguiente"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="pdots" role="tablist" aria-label="Seleccionar slide"><button aria-label="Slide 1"><i></i></button><button aria-label="Slide 2"><i></i></button><button aria-label="Slide 3"><i></i></button></div>
+    </section>
+
+    <!-- Contenido -->
+    <section class="pbody">
+      <div class="container pbody__grid">
+        <aside class="pindex" aria-label="Contenido de la página">
+          <p>En esta página</p>
+          <ol>
+            <li><a href="#resumen">Resumen</a></li>
+            <li><a href="#alcance">Alcance</a></li>
+            <li><a href="#regula">Qué regula</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#galeria-p">Imágenes</a></li>
+            <li><a href="#documento">Documento</a></li>
+            <li><a href="#video">Video</a></li>
+          </ol>
+          <a class="btn btn--primary btn--sm" href="https://www.ferroviasperu.com.pe/main/extras/pdfs/remafvcaultproy.pdf" target="_blank" rel="noopener">Descargar PDF <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </aside>
+
+        <div class="parts">
+          <section class="part" id="resumen">
+            <p class="eyebrow reveal"><span></span> Resumen</p>
+            <h2 class="reveal">Las reglas para <em>compartir la vía</em></h2>
+            <p class="reveal">Este proyecto de reglamento establece las condiciones técnicas, económicas y administrativas bajo las cuales otros operadores pueden acceder a la infraestructura ferroviaria que administra Ferrovías Central Andina S.A., dentro del marco de la concesión y bajo la supervisión de OSITRAN.</p>
+            <p class="reveal">Se publica como proyecto para que los usuarios e interesados conozcan su contenido antes de su aprobación.</p>
+            <dl class="spec reveal">
+              <div><dt>Entidad</dt><dd>Ferrovías Central Andina S.A. (FVCA)</dd></div>
+              <div><dt>Supervisión</dt><dd>OSITRAN</dd></div>
+              <div><dt>Tipo</dt><dd>Proyecto de reglamento</dd></div>
+              <div><dt>Estado</dt><dd>En consulta</dd></div>
+              <div><dt>Publicación</dt><dd>18 de febrero de 2020</dd></div>
+              <div><dt>Formato</dt><dd>PDF · documento oficial</dd></div>
+            </dl>
+          </section>
+
+          <section class="part" id="alcance">
+            <div class="split">
+              <figure class="fig reveal"><img src="assets/locomotora-fcca.jpg" alt="Locomotora circulando por la sierra central" loading="lazy" /><figcaption>Ferrocarril Central · sierra central</figcaption></figure>
+              <div class="split__txt">
+                <p class="eyebrow reveal"><span></span> Alcance</p>
+                <h2 class="reveal">A quién <em>aplica</em></h2>
+                <p class="reveal">El reglamento rige para toda solicitud de acceso a la vía férrea, a sus estaciones y a los servicios asociados que gestiona la concesionaria.</p>
+                <ul class="ticks reveal">
+                  <li>Operadores ferroviarios de carga y de pasajeros</li>
+                  <li>Uso de vía, estaciones y servicios asociados</li>
+                  <li>Condiciones iguales para todos los solicitantes</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="part" id="regula">
+            <p class="eyebrow reveal"><span></span> Qué regula</p>
+            <h2 class="reveal">Cuatro ejes del <em>acceso</em></h2>
+            <div class="rules">
+              <article class="rule reveal"><b>01</b><h3>Solicitud de acceso</h3><p>Requisitos y plazos para pedir el uso de la infraestructura.</p></article>
+              <article class="rule reveal" style="--d:.08s"><b>02</b><h3>Condiciones técnicas</h3><p>Estándares que debe cumplir el material rodante y la operación.</p></article>
+              <article class="rule reveal" style="--d:.16s"><b>03</b><h3>Condiciones económicas</h3><p>Retribución por el uso de la vía, conforme a la regulación vigente.</p></article>
+              <article class="rule reveal" style="--d:.24s"><b>04</b><h3>Seguridad</h3><p>Reglas para circular de forma segura en una ruta de alta montaña.</p></article>
+            </div>
+          </section>
+
+          <section class="part" id="proceso">
+            <p class="eyebrow reveal"><span></span> Proceso</p>
+            <h2 class="reveal">Del pedido al <em>acceso</em></h2>
+            <ol class="steps reveal">
+              <li><h3>Solicitud</h3><p>El interesado presenta su pedido de acceso.</p></li>
+              <li><h3>Evaluación técnica</h3><p>Se revisa la viabilidad en la vía.</p></li>
+              <li><h3>Condiciones</h3><p>Se acuerdan términos técnicos y económicos.</p></li>
+              <li><h3>Acceso</h3><p>Se formaliza y se inicia la operación.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="galeria-p">
+            <p class="eyebrow reveal"><span></span> Imágenes</p>
+            <h2 class="reveal">La vía que se <em>comparte</em></h2>
+            <div class="pair">
+              <figure class="fig reveal"><img src="assets/ruta-lima.jpg" alt="Tren FCCA entrando a Lima" loading="lazy" /><figcaption>Llegada a Lima</figcaption></figure>
+              <figure class="fig reveal" style="--d:.1s"><img src="assets/coche-clasico-1.jpg" alt="Coches en ruta por los Andes" loading="lazy" /><figcaption>Ruta andina</figcaption></figure>
+            </div>
+          </section>
+
+          <section class="part" id="documento">
+            <p class="eyebrow reveal"><span></span> Documento</p>
+            <h2 class="reveal">Texto <em>completo</em></h2>
+            <p class="reveal">Consulta el proyecto de reglamento tal como fue publicado por la concesionaria.</p>
+            <div class="docard reveal">
+              <span class="docard__ico">PDF</span>
+              <div><b>Reglamento de acceso a la infraestructura FVCA S.A.</b><span>Documento oficial · se abre en la web de Ferrovías</span></div>
+              <a class="btn btn--primary" href="https://www.ferroviasperu.com.pe/main/extras/pdfs/remafvcaultproy.pdf" target="_blank" rel="noopener">Abrir PDF <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </section>
+
+          <section class="part" id="video">
+            <p class="eyebrow reveal"><span></span> Video</p>
+            <h2 class="reveal">Así se <em>recorre</em> la ruta</h2>
+            <div class="pvideo reveal">
+              <video id="pVideo" controls playsinline preload="metadata" poster="assets/ruta-lima.jpg">
+                <source src="assets/video-ruta.webm" type="video/webm" /><source src="assets/video-ruta.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="pvideo__note">Video referencial · se reemplaza por el video institucional del proyecto</p>
+          </section>
+
+          <div class="pback reveal">
+            <a href="proyectos.html" class="btn btn--primary btn--back">Regresar a Proyectos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p>* Texto e imágenes referenciales de la propuesta; el contenido final se valida con el cliente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="container contact__inner">
+        <div>
+          <h2 class="title reveal">¿Tienes una consulta sobre un proyecto?</h2>
+          <p class="reveal">Escríbenos y te orientamos sobre los documentos publicados.</p>
+        </div>
+        <div class="contact__btns reveal">
+          <a href="#" class="btn btn--primary">Contáctenos</a>
+          <a href="#" class="btn btn--outline">Libro de Reclamaciones</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <div class="brand brand--footer">
+        <svg class="brand__mark"><use href="#mark" /></svg>
+        <span><strong>Ferrovías</strong><small>Central Andina S.A.</small></span>
+      </div>
+      <p>© 2026 Ferrovías Central Andina S.A. — Propuesta de rediseño (demo).</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=13"></script>
+  <script src="js/proyecto.js?v=1"></script>
+</body>
+</html>
