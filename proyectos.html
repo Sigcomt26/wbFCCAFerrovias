@@ -7,19 +7,19 @@
   <meta name="description" content="Listado de proyectos de Ferrovías Central Andina S.A.: reglamentos, tarifarios y addendums." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
   <script>try{if(sessionStorage.getItem("splashSeen"))document.documentElement.classList.add("no-splash")}catch(e){}</script>
-  <link rel="stylesheet" href="css/styles.css?v=14" />
-  <link rel="stylesheet" href="css/proyectos.css?v=7" />
+  <link rel="stylesheet" href="css/styles.css?v=22" />
+  <link rel="stylesheet" href="css/proyectos.css?v=15" />
 </head>
-<body class="is-loading" data-loader="short">
+<body class="is-loading" data-loader="short" data-acceso="requerido">
 
-  <!-- Símbolos SVG reutilizables: isotipo "rieles" provisional (reemplazar por el logo oficial) -->
+  <!-- Símbolos SVG reutilizables: rieles provisional (reemplazar por el logo oficial) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="mark" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="24" fill="#bb2d24" />
+      <circle cx="24" cy="24" r="24" fill="#1f4a7a" />
       <path d="M17 38 L21.5 10 M31 38 L26.5 10" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" />
-      <path d="M15.5 32 H32.5 M17.5 24 H30.5 M19.5 16 H28.5" stroke="#f4c400" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M15.5 32 H32.5 M17.5 24 H30.5 M19.5 16 H28.5" stroke="#e9a825" stroke-width="2.6" stroke-linecap="round" />
     </symbol>
   </svg>
 
@@ -34,20 +34,20 @@
              Los durmientes y los hitos se generan y mueven desde main.js -->
         <svg viewBox="0 0 400 300" class="scene">
           <defs>
-            <radialGradient id="sunG"><stop offset="0" stop-color="#f4c400" stop-opacity=".95"/><stop offset=".45" stop-color="#f4c400" stop-opacity=".32"/><stop offset="1" stop-color="#f4c400" stop-opacity="0"/></radialGradient>
+            <radialGradient id="sunG"><stop offset="0" stop-color="#e9a825" stop-opacity=".95"/><stop offset=".45" stop-color="#e9a825" stop-opacity=".32"/><stop offset="1" stop-color="#e9a825" stop-opacity="0"/></radialGradient>
             <linearGradient id="fadeX" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
             <mask id="fadeM" maskUnits="userSpaceOnUse" x="-80" y="0" width="560" height="300"><rect x="-80" y="0" width="560" height="300" fill="url(#fadeX)"/></mask>
-            <linearGradient id="gndG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe5d6"/><stop offset="1" stop-color="#faf5ee"/></linearGradient>
+            <linearGradient id="gndG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5eb"/><stop offset="1" stop-color="#f3f5f7"/></linearGradient>
           </defs>
           <circle id="sunGlow" cx="200" cy="116" r="30" fill="url(#sunG)" />
-          <g mask="url(#fadeM)"><g id="mtnFar"><polygon fill="rgba(187,45,36,.10)" points="-80,130 10,98 52,114 104,76 150,108 196,90 244,110 296,68 338,106 384,82 480,130"/></g>
-          <g id="mtnNear"><polygon fill="rgba(187,45,36,.2)" points="-80,130 4,114 56,126 108,98 152,124 200,118 252,124 300,96 346,126 392,106 480,130"/></g>
+          <g mask="url(#fadeM)"><g id="mtnFar"><polygon fill="rgba(31,74,122,.10)" points="-80,130 10,98 52,114 104,76 150,108 196,90 244,110 296,68 338,106 384,82 480,130"/></g>
+          <g id="mtnNear"><polygon fill="rgba(31,74,122,.2)" points="-80,130 4,114 56,126 108,98 152,124 200,118 252,124 300,96 346,126 392,106 480,130"/></g>
           <rect x="-80" y="130" width="560" height="170" fill="url(#gndG)" />
-          <line x1="-80" y1="130" x2="480" y2="130" stroke="rgba(51,33,30,.12)" /></g>
+          <line x1="-80" y1="130" x2="480" y2="130" stroke="rgba(38,48,58,.12)" /></g>
           <g id="posts"></g>
-          <g id="sleepers" stroke="#ba5a53" stroke-linecap="round"></g>
-          <polygon fill="#bb2d24" points="199,130 201,130 64,300 36,300"/>
-          <polygon fill="#bb2d24" points="199,130 201,130 364,300 336,300"/>
+          <g id="sleepers" stroke="#6a8fb5" stroke-linecap="round"></g>
+          <polygon fill="#1f4a7a" points="199,130 201,130 64,300 36,300"/>
+          <polygon fill="#1f4a7a" points="199,130 201,130 364,300 336,300"/>
           <polygon fill="rgba(255,255,255,.35)" points="199.4,130 200.2,130 80,300 74,300"/>
           <polygon fill="rgba(255,255,255,.35)" points="199.8,130 200.6,130 326,300 320,300"/>
         </svg>
@@ -111,6 +111,9 @@
       <div class="container">
         <div class="ptoolbar reveal">
           <p class="ptoolbar__count"><b id="pCount">13</b>proyectos publicados</p>
+          <div class="ptoolbar__right">
+            <!-- Solo ver: el resumen se abre en el navegador, sin descarga -->
+            <a class="btn btn--outline btn--sm" href="assets/proyectos-en-publicacion.pdf#toolbar=0&amp;navpanes=0" target="_blank" rel="noopener">Ver resumen en PDF <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z"/></svg></a>
           <label class="psort"><span>Ordenar por</span>
             <div class="psort__sel">
               <select id="pSort" aria-label="Ordenar proyectos">
@@ -124,6 +127,7 @@
               <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
             </div>
           </label>
+          </div>
         </div>
         <div class="pgrid" id="pGrid"></div>
       </div>
@@ -156,6 +160,7 @@
   </footer>
 
   <script src="js/main.js?v=14"></script>
+  <script src="js/acceso.js?v=1"></script>
   <script src="js/proyectos.js?v=2"></script>
 </body>
 </html>

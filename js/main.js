@@ -46,7 +46,7 @@
   const sleepers = Array.from({ length: 14 }, () => sleepersG.appendChild(document.createElementNS(NS, 'line')));
   const posts = Array.from({ length: 6 }, () => {
     const g = document.createElementNS(NS, 'g');
-    g.innerHTML = '<line stroke="#7e1e18" stroke-linecap="round"/><circle fill="#f4c400"/>';
+    g.innerHTML = '<line stroke="#0f2236" stroke-linecap="round"/><circle fill="#e9a825"/>';
     return postsG.appendChild(g);
   });
   let travel = 0;                                         // distancia recorrida (0..∞)
