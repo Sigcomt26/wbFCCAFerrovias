@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ingreso · Gestor de Reclamaciones</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#3b0f0f" />
+  <link rel="icon" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base.css?v=2026.12.10b" />
+  <link rel="stylesheet" href="../css/gestor.css?v=2026.12.10b" />
+</head>
+<!-- GR-01 · INGRESO (Intranet). Se llega desde el botón Intranet de la web de
+     Ferrovías o desde el enlace Intranet (Gestor de Reclamaciones) del footer
+     de la web de Ferrocarril. Angular: LoginComponent (ruta pública). -->
+<body class="gr-login" data-gr="ingreso">
+  <section class="gr-login__art">
+    <div>
+      <p class="eyebrow eyebrow--light">Intranet</p>
+      <h1>Gestor de <em>Reclamaciones</em></h1>
+      <p>Atención de los libros de reclamaciones de Ferrovías Central Andina y de Ferrocarril Central Andino.</p>
+    </div>
+    <div class="gr-books">
+      <div><b>FVCA – Ferrovías</b><small>Libro OSITRAN · 10 estados</small></div>
+      <div><b>FCCA – Ferrocarril</b><small>Libro INDECOPI · 15 días hábiles</small></div>
+    </div>
+  </section>
+  <section class="gr-login__form">
+    <form class="gr-login__card" id="grLogin" novalidate>
+      <img src="../assets/logo-fvca.png" alt="Ferrovías Central Andina S.A." />
+      <div data-step="login">
+        <h2>Intranet – Gestor de Reclamaciones</h2>
+        <p>Ingrese con su usuario y contraseña de SigOne Legal.</p>
+        <p class="gr-demo">Demo: <code>nmolero</code> / <code>sigone2026</code> (ambos libros, todas las acciones) · <code>jctume</code> (Atención de Reclamos) · <code>mrojas</code> (solo FVCA, consulta) · misma contraseña.</p>
+        <label class="gfield"><span>Usuario de SigOne Legal *</span><input name="u" autocomplete="username" autocapitalize="off" spellcheck="false" required /></label>
+        <label class="gfield"><span>Contraseña *</span><span class="gr-pw"><input name="p" type="password" autocomplete="current-password" required /><button type="button" data-gr-eye aria-pressed="false">ver</button></span></label>
+        <p class="gmodal__err" role="alert" hidden></p>
+        <button type="submit" class="btn btn--gold">Ingresar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="gr-login__links"><span>¿Olvidaste tu contraseña? Pídela al administrador (Intranet › Configuración › Usuarios).</span><a href="../index.html">Ir a la web</a></div>
+      </div>
+      <p class="gr-login__note">Se llega desde el botón Intranet de la web de Ferrovías o desde el enlace Intranet (Gestor de Reclamaciones) del footer de la web de Ferrocarril. Tras 5 intentos fallidos el acceso se bloquea 15 minutos; la sesión vence tras 30 minutos de inactividad.</p>
+    </form>
+  </section>
+  <script src="../js/reclamos-data.js?v=2026.12.10b"></script>
+  <script src="../js/gr-auth.js?v=2026.12.10b"></script>
+  <script src="../js/gestor.js?v=2026.12.10b"></script>
+</body>
+</html>

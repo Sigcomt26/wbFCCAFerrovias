@@ -1,0 +1,14 @@
+/* Copia de presentación · pantalla "Estamos trabajando" */
+.wip { padding: clamp(60px, 9vw, 120px) 0; background: radial-gradient(circle at 50% 0, #fff7d1 0, transparent 60%), var(--c-cream, #faf6ef); }
+.wip__in { max-width: 680px; text-align: center; }
+.wip__ico { display: inline-grid; place-items: center; width: 84px; height: 84px; margin-bottom: 22px; border-radius: 24px; background: var(--c-wine, #3b0f0f); color: var(--c-gold, #f4c400); box-shadow: 0 24px 40px -24px rgba(59, 15, 15, .8); }
+.wip__ico svg { width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 1.6; animation: wipSpin 6s linear infinite; }
+@keyframes wipSpin { to { transform: rotate(360deg); } }
+.wip__eyebrow { font: 700 .74rem var(--f-display, sans-serif); letter-spacing: .18em; text-transform: uppercase; color: var(--c-maroon, #b62424); }
+.wip__title { margin-top: 10px; font: 800 clamp(1.7rem, 3.6vw, 2.6rem)/1.12 var(--f-display, sans-serif); letter-spacing: -.02em; color: var(--c-ink, #221819); }
+.wip__text { margin-top: 16px; font-size: 1.05rem; line-height: 1.6; color: var(--c-ink-2, #5a4d4c); }
+.wip__bar { position: relative; height: 6px; max-width: 320px; margin: 30px auto; border-radius: 6px; background: rgba(59, 15, 15, .1); overflow: hidden; }
+.wip__bar i { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: 6px; background: linear-gradient(90deg, var(--c-gold, #f4c400), var(--c-maroon, #b62424)); animation: wipBar 2.2s ease-in-out infinite; }
+@keyframes wipBar { 0% { left: -40%; } 100% { left: 100%; } }
+.wip__row { display: flex; justify-content: center; gap: 12px; }
+@media (prefers-reduced-motion: reduce) { .wip__ico svg, .wip__bar i { animation: none; } }

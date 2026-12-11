@@ -1,0 +1,242 @@
+/* =========================================================
+   FVCA · Ferrovías Central Andina — Diseño web v2
+   base.css → tokens de marca, reset, tipografía, botones y
+   utilidades compartidas por TODAS las páginas.
+
+   ANGULAR + ANGULAR MATERIAL
+   - Este archivo pasa a src/styles.scss (global).
+   - Paleta para el tema de Material (mat.define-theme / M3):
+       primary   → dorado (3.er color de la marca, igual que Ferrocarril)  (--c-gold  #F4C400)
+       tertiary  → granate FVCA   (--c-maroon  #B62424)
+       neutral   → vino / tinta   (--c-wine, --c-ink)
+   - Tipografía: Outfit (títulos) · Plus Jakarta Sans (texto)
+     · IBM Plex Mono (cifras técnicas). Ver LEEME.md.
+   ========================================================= */
+
+:root {
+  /* ---- Colores oficiales del logo FVCA ----
+     Uso INVERTIDO respecto a Ferrocarril: el dorado es el color
+     principal (barra superior, botones, fondos suaves, subrayado del
+     menú) y el granate el acento (textos destacados, cabeceras, footer) */
+  --c-gold: #f4c400;        /* principal */
+  --c-gold-2: #dcb000;      /* hover del dorado */
+  --c-gold-soft: #fbedb0;   /* fondos suaves */
+  --c-cream: #fdf8e8;         /* fondo alterno de secciones */
+  --c-paper: #fbfaf5;         /* fondo general */
+  --c-maroon: #b62424;        /* acento */
+  --c-maroon-dark: #8c1a1a;   /* hover del granate */
+  --c-wine: #3b0f0f;          /* footer, cabeceras oscuras */
+  --c-wine-2: #260909;        /* franja del copyright */
+  --c-ink: #211819;           /* texto principal */
+  --c-ink-2: #5a4f4d;         /* texto secundario */
+  --c-muted: #8c807c;
+  --c-white: #ffffff;
+  --c-line: rgba(33, 24, 25, .12);
+
+  /* ---- Tipografías ---- */
+  --f-display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* ---- Medidas ---- */
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --radius: 10px;           /* lenguaje Ferrovías: esquinas calmas */
+  --radius-sm: 4px;         /* botones y campos */
+  --radius-lg: 16px;        /* banner, modales */
+  --topbar-h: 40px;
+  --nav-h: 78px;
+
+  /* ---- Movimiento ---- */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+
+  /* ---- Sombras ---- */
+  --shadow-sm: 0 6px 18px -10px rgba(33, 24, 25, .22);
+  --shadow-md: 0 18px 40px -20px rgba(33, 24, 25, .32);
+  --shadow-lg: 0 34px 70px -30px rgba(33, 24, 25, .45);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 24px);
+}
+body {
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--c-ink);
+  background: var(--c-paper);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body.is-loading, body.is-locked { overflow: hidden; }
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--c-maroon); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.container { width: min(var(--container), 100% - var(--gutter) * 2); margin-inline: auto; }
+
+/* ---------- Tipografía utilitaria ---------- */
+/* Etiqueta de sección: caja con punto cuadrado (lenguaje del primer diseño) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: 600 .68rem/1 var(--f-display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--c-maroon);
+  margin-bottom: 18px;
+}
+.eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: currentColor; }
+.eyebrow--light { color: var(--c-gold); }
+.eyebrow--solid { background: var(--c-gold); border-color: var(--c-gold); color: var(--c-ink); }
+
+.title {
+  font: 700 clamp(1.9rem, 3.8vw, 3rem)/1.08 var(--f-display);
+  letter-spacing: -.02em;
+  color: var(--c-ink);
+}
+/* Palabra destacada: granate con subrayado dorado tipo marcador */
+.title em, .mark {
+  font-style: normal;
+  color: var(--c-maroon);
+  background: linear-gradient(transparent 68%, var(--c-gold) 68% 92%, transparent 92%) no-repeat 0 0 / 0 100%;
+  transition: background-size 1.2s var(--ease) .3s;
+}
+.is-in .title em, .title.is-in em, .is-in.mark, .is-in .mark { background-size: 100% 100%; }
+.title--light { color: #fff; }
+.title--light em { color: var(--c-gold); background: none; }
+
+.lead { font-size: clamp(1rem, 1.3vw, 1.1rem); color: var(--c-ink-2); max-width: 62ch; }
+.lead--light { color: rgba(255, 255, 255, .8); }
+.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- Botones ----------
+   Rectos, en mayúsculas, con relleno que se desliza de izquierda a derecha.
+   En Angular: <button mat-flat-button> con estas clases de apariencia. */
+.btn {
+  --h: 50px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--h);
+  padding: 0 24px;
+  border-radius: var(--radius-sm);
+  font: 600 .78rem/1 var(--f-display);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color .35s, border-color .35s, background .35s, box-shadow .35s;
+}
+.btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+.btn:hover::before { transform: scaleX(1); }
+.btn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+
+/* Dorado: acción principal */
+.btn--gold { background: var(--c-gold); color: var(--c-ink); box-shadow: 0 10px 24px -14px rgba(150, 115, 0, .9); }
+.btn--gold::before { background: var(--c-ink); }
+.btn--gold:hover { color: var(--c-gold); }
+/* Granate: acción sobre fondos dorados / Intranet */
+.btn--maroon { background: var(--c-maroon); color: #fff; }
+.btn--maroon::before { background: var(--c-maroon-dark); }
+/* Vino: acción oscura */
+.btn--wine { background: var(--c-wine); color: #fff; }
+.btn--wine::before { background: var(--c-maroon); }
+/* Contorno oscuro sobre claro */
+.btn--outline { color: var(--c-ink); border: 1.5px solid rgba(33, 24, 25, .28); background: #fff; }
+.btn--outline::before { background: var(--c-ink); }
+.btn--outline:hover { color: #fff; border-color: var(--c-ink); }
+/* Contorno claro sobre foto */
+.btn--ghost { color: #fff; border: 1.5px solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .06); backdrop-filter: blur(6px); }
+.btn--ghost::before { background: #fff; }
+.btn--ghost:hover { color: var(--c-ink); }
+
+.btn--sm { --h: 40px; padding: 0 16px; font-size: .7rem; }
+.btn--xs { --h: 34px; padding: 0 12px; font-size: .66rem; gap: 6px; }
+.btn--xs svg { width: 15px; height: 15px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn[disabled]::before { display: none; }
+
+/* Enlace con flecha */
+.link-arrow { display: inline-flex; align-items: center; gap: 8px; font: 600 .86rem var(--f-display); color: var(--c-maroon); }
+.link-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease); }
+.link-arrow:hover svg { transform: translateX(5px); }
+
+/* ---------- Secciones ---------- */
+.section { position: relative; padding-block: clamp(64px, 9vw, 120px); }
+.section--cream { background: var(--c-cream); }
+.section--white { background: #fff; }
+.section--wine { background: var(--c-wine); color: #fff; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(32px, 5vw, 52px); }
+
+/* ---------- Animación al hacer scroll (main.js agrega .is-in) ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Etiqueta de bloque del gestor (solo con ?bloques=1) ----------
+   Igual que las etiquetas amarillas del Balsamiq: relacionan cada
+   sección con el bloque donde se edita en el Gestor Web Ferrovías */
+[data-block] { position: relative; }
+.show-blocks [data-block]::after {
+  content: 'Bloque ' attr(data-block);
+  position: absolute; top: 10px; left: 10px; z-index: 60;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--c-gold);
+  color: var(--c-ink);
+  box-shadow: 0 0 0 1px var(--c-ink);
+  font: 600 .7rem/1.4 var(--f-mono);
+  pointer-events: none;
+}
+
+/* Nota visible solo para la revisión de la propuesta */
+.review-note {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 16px;
+  border: 1px dashed rgba(140, 26, 26, .45);
+  border-radius: var(--radius-sm);
+  background: #fff8e6;
+  color: #6b3a00;
+  font-size: .84rem;
+}
+.review-note b { font-family: var(--f-display); }
+.review-note svg { width: 18px; height: 18px; flex: none; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Cifras grandes: Outfit con números tabulares (la coma de la mono se ve muy separada) */
+.fig b, .altcard__num, .loader__alt, .keyfacts b, .htl__item time, .mile time, .mvcard__n, .pstep__n, .axis__n, .pcard__num, .ptools__count b {
+  font-family: var(--f-display) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em !important;
+}

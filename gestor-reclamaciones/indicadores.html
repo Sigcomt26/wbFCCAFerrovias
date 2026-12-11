@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestor de Reclamaciones · Ferrovías Central Andina</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Copia de presentación: el gestor muestra la pantalla "Estamos trabajando" tras el ingreso -->
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #221819; background: #f6f3ee; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 4vw, 32px); background: #fff; border-bottom: 3px solid #f4c400; }
+    .top img { height: 40px; width: auto; }
+    .user { display: flex; align-items: center; gap: 12px; }
+    .av { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #3b0f0f; color: #f4c400; font: 700 .85rem 'Outfit', sans-serif; }
+    .user b { display: block; font: 600 .9rem 'Outfit', sans-serif; }
+    .user small { font-size: .76rem; color: #7d6f6d; }
+    .out { white-space: nowrap; padding: 9px 14px; border: 1.5px solid #e3dcd3; border-radius: 10px; background: #fff; font: 600 .82rem 'Outfit', sans-serif; color: #b62424; cursor: pointer; }
+    .out:hover { background: #fdeceb; border-color: #b62424; }
+    main { display: grid; place-items: center; padding: 40px 20px; background: radial-gradient(circle at 50% 10%, #fff7d1 0, transparent 55%); }
+    .card { max-width: 620px; padding: 48px 40px; border-radius: 24px; background: #fff; text-align: center; box-shadow: 0 40px 70px -50px rgba(59, 15, 15, .6), 0 0 0 1px rgba(34, 24, 25, .08); }
+    .ico { display: inline-grid; place-items: center; width: 84px; height: 84px; margin-bottom: 22px; border-radius: 24px; background: #3b0f0f; color: #f4c400; }
+    .ico svg { width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 1.6; animation: s 6s linear infinite; }
+    @keyframes s { to { transform: rotate(360deg); } }
+    .eb { font: 700 .74rem 'Outfit', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #b62424; }
+    h1 { margin-top: 10px; font: 800 clamp(1.6rem, 4vw, 2.3rem)/1.15 'Outfit', sans-serif; letter-spacing: -.02em; }
+    p.t { margin-top: 14px; line-height: 1.6; color: #5a4d4c; }
+    .bar { position: relative; height: 6px; max-width: 300px; margin: 28px auto; border-radius: 6px; background: rgba(59, 15, 15, .1); overflow: hidden; }
+    .bar i { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: 6px; background: linear-gradient(90deg, #f4c400, #b62424); animation: b 2.2s ease-in-out infinite; }
+    @keyframes b { 0% { left: -40%; } 100% { left: 100%; } }
+    .web { display: inline-flex; padding: 13px 22px; border-radius: 12px; background: #f4c400; color: #2a1a00; font: 700 .86rem 'Outfit', sans-serif; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+    @media (max-width: 560px) { .user div, .top img + span { display: none; } .card { padding: 36px 22px; } }
+    @media (prefers-reduced-motion: reduce) { .ico svg, .bar i { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <img src="../assets/logo-fvca.png" alt="Ferrovías Central Andina S.A." />
+    <div class="user"><span class="av" id="av">—</span><div><b id="nm">—</b><small id="rl">—</small></div><button type="button" class="out" id="out">Cerrar sesión</button></div>
+  </header>
+  <main>
+    <div class="card">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+      <p class="eb">Gestor de Reclamaciones</p>
+      <h1>Estamos trabajando en esta sección</h1>
+      <p class="t">Tu ingreso fue correcto. Muy pronto podrás atender aquí los reclamos de los libros de Ferrovías (OSITRAN) y Ferrocarril (INDECOPI) con el nuevo diseño.</p>
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <a class="web" href="../index.html">Ir a la web de Ferrovías</a>
+    </div>
+  </main>
+  <script src="../js/gr-auth.js?v=2026.12.10b"></script>
+  <script>
+    (function () {
+      var A = window.FVCA_GR_AUTH, s = A && A.session(true);
+      if (!s) { location.replace('ingreso.html'); return; }
+      document.getElementById('nm').textContent = s.nombre;
+      document.getElementById('rl').textContent = 'Rol: ' + s.rol;
+      document.getElementById('av').textContent = s.nombre.split(' ').map(function (w) { return w[0]; }).slice(0, 2).join('');
+      document.getElementById('out').addEventListener('click', function () { A.logout(); location.href = 'ingreso.html'; });
+    })();
+  </script>
+</body>
+</html>

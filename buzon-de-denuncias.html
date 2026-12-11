@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    /* Antes de pintar: loader solo en la 1.ª visita de la sesión, cortina de
+       transición si venimos de otra página y candado abierto si hay sesión de invitado */
+    try {
+      if (/[?&]loader=1/.test(location.search)) sessionStorage.removeItem('fvca-loaded');
+      if (sessionStorage.getItem('fvca-loaded')) document.documentElement.classList.add('is-return');
+      var g = JSON.parse(sessionStorage.getItem('fvcaGuest') || 'null');
+      if (g && Date.now() - g.last < 1800000) document.documentElement.classList.add('is-guest');
+      if (sessionStorage.getItem('fvca-wipe')) { document.documentElement.classList.add('is-wipe-in'); sessionStorage.removeItem('fvca-wipe'); }
+    } catch (e) {}
+  </script>
+  <title>Buzón de Denuncias · Ferrovías Central Andina</title>
+  <meta name="description" content="Buzón de denuncias, quejas, sugerencias y comentarios de Ferrovías Central Andina." />
+  <meta name="theme-color" content="#f4c400" />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <!-- Tipografías: Outfit (títulos) · Plus Jakarta Sans (texto) · IBM Plex Mono (cifras) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Estilos: base (tokens) → layout (globales) → página -->
+  <link rel="stylesheet" href="css/base.css?v=2026.12.10b" />
+  <link rel="stylesheet" href="css/layout.css?v=2026.12.10b" />
+  <link rel="stylesheet" href="css/formularios.css?v=2026.12.10b" />
+</head>
+<!-- data-page: opción activa del menú -->
+<body class="is-loading" data-page="buzon">
+
+  <!-- TRANSICIÓN ENTRE PÁGINAS · franjas granate → vino → dorado con el logo
+       Angular: app-route-transition (router events NavigationStart / NavigationEnd) -->
+  <div class="pt" id="pageTransition" aria-hidden="true">
+    <span class="pt__p pt__p--1"></span><span class="pt__p pt__p--2"></span>
+    <span class="pt__p pt__p--3"><span class="pt__brand"><img src="assets/logo-fvca.png" alt="" class="brand-logo" /><i class="pt__bar"></i></span></span>
+  </div>
+
+  <!-- =====================================================
+       PANTALLA DE CARGA (global) · Altímetro Lima 150 m → Galera 4,781 m
+       Se activa en Configuración general › Mostrar pantalla de carga animada
+       Angular: app-loader
+       ===================================================== -->
+  <div class="loader" id="loader" role="status" aria-label="Cargando sitio">
+    <div class="loader__inner">
+      <div class="loader__head">
+        <img src="assets/logo-fvca.png" alt="" class="brand-logo" />
+        <span>Altímetro de la ruta</span>
+      </div>
+      <div class="loader__stage">
+        <!-- Perfil de la vía: sube por la quebrada en zig-zag hasta Galera -->
+        <svg class="loader__svg" viewBox="0 0 520 220" aria-hidden="true">
+          <path class="loader__peaks" d="M0 150 L60 120 L110 138 L170 80 L215 105 L270 40 L320 70 L370 18 L420 50 L470 30 L520 60" />
+          <path class="loader__track" d="M10 205 C70 200 110 190 150 176 L210 160 L170 140 L240 118 L200 100 L280 80 L250 62 L330 44 S420 26 510 22" />
+          <path class="loader__line" id="loaderLine" d="M10 205 C70 200 110 190 150 176 L210 160 L170 140 L240 118 L200 100 L280 80 L250 62 L330 44 S420 26 510 22" />
+          <circle class="loader__dot" id="loaderDot" r="6" cx="10" cy="205" />
+        </svg>
+        <ol class="alt-gauge" id="loaderGauge" aria-hidden="true"><span class="alt-gauge__fill"></span></ol>
+      </div>
+      <div class="loader__meta">
+        <div class="loader__alt"><span id="loaderAlt">150</span><small>m s. n. m.</small></div>
+        <div class="loader__station"><b id="loaderStation">Lima</b><span id="loaderPct">0</span>%%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       CABECERA (global) · Barra superior amarilla + menú
+       Canales de atención: Configuración general (2.2.2.2)
+       Menús: Menú del sitio (2.2.2.3) · se pueden renombrar y ocultar (ojo)
+       Angular: app-header (mat-toolbar + mat-menu)
+       ===================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="topbar">
+      <div class="wrap-wide topbar__in">
+        <div class="topbar__left">
+          <div class="lang" role="group" aria-label="Idioma">
+            <button type="button" class="is-active" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <div class="topbar__contact">
+            <a href="tel:+5113905858"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Tel. (01) 390-5858 anx. 202</a>
+            <a href="mailto:mesadepartesfvca@fcca.com.pe" class="hide-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> mesadepartesfvca@fcca.com.pe</a>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span data-i18n="top.mp">Mesa de Partes:</span> <span data-i18n="top.hours">Lun–Vie 8:30–17:00</span></span>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <a href="buzon-de-denuncias.html" class="topbar__report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l15-6v14L3 13zM7 12v6a2 2 0 0 0 4 0v-4"/></svg><span data-i18n="top.report">Buzón de Denuncias</span></a>
+          <!-- Intranet: ingreso del personal de FVCA al Gestor de Reclamaciones (FV-16) -->
+          <button type="button" class="btn btn--maroon intranet-btn" data-intranet><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Intranet</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div class="wrap-wide nav__in">
+        <a href="index.html" class="nav__logo" aria-label="Ferrovías Central Andina S.A. · Ir al inicio">
+          <img src="assets/logo-fvca.png" alt="Ferrovías Central Andina S.A." width="784" height="139" />
+        </a>
+        <nav aria-label="Principal">
+          <ul class="menu"><li><a href="index.html" data-nav="inicio" data-i18n="nav.inicio">Inicio</a></li><li><a href="quienes-somos.html" data-nav="quienes" data-i18n="nav.quienes">¿Quiénes somos?</a></li><li><a href="historia.html" data-nav="historia" data-i18n="nav.historia">Historia</a></li><li><a href="galeria.html" data-nav="galeria" data-i18n="nav.galeria">Galería</a></li><li class="has-sub"><a href="contratos.html" data-nav="publicaciones" data-i18n="nav.publicaciones">Publicaciones</a><button type="button" class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Abrir submenú Publicaciones"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="submenu"><a href="contratos.html" data-sub="contratos"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></i><span><span data-i18n="sub.contratos">Contratos</span><small data-i18n="subd.contratos">Contratos de acceso con adendas y anexos</small></span></a><a href="reglamentos.html" data-sub="reglamentos"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h6"/></svg></i><span><span data-i18n="sub.reglamentos">Reglamentos aprobados</span><small data-i18n="subd.reglamentos">Vigentes, aprobados por OSITRAN</small></span></a><a href="tarifarios.html" data-sub="tarifarios"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12 12 20l-8-8V4h8zM8 8h.01"/></svg></i><span><span data-i18n="sub.tarifarios">Tarifarios</span><small data-i18n="subd.tarifarios">Tarifario vigente e históricos</small></span></a><a href="modificaciones.html" data-sub="modificaciones"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></i><span><span data-i18n="sub.modificaciones">Modificaciones</span><small data-i18n="subd.modificaciones">Cambios con su sustento</small></span></a><a href="convocatorias.html" data-sub="convocatorias"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l15-6v14L3 13zM7 12v6a2 2 0 0 0 4 0v-4"/></svg></i><span><span data-i18n="sub.convocatorias">Convocatorias</span><small data-i18n="subd.convocatorias">Procesos vigentes y cerrados</small></span></a></div></li><li class="has-sub"><a href="proyectos.html" data-nav="proyectos" data-i18n="nav.proyectos">Proyectos</a><button type="button" class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Abrir submenú Proyectos"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="submenu"><a href="proyectos.html?v=P%C3%BAblico" data-sub="prj-pub"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></i><span><span data-i18n="sub.prj-pub">Proyectos públicos</span><small data-i18n="subd.prj-pub">Se ven sin acceso</small></span></a><a href="proyectos.html?v=Privado" data-sub="prj-priv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span><span data-i18n="sub.prj-priv">Proyectos privados</span><small data-i18n="subd.prj-priv">Con tu acceso de invitado</small></span></a></div></li><li><a href="tren-de-cercanias.html" data-nav="cercanias" data-i18n="nav.cercanias">Tren de Cercanías</a></li><li><a href="ositran.html" data-nav="ositran" data-i18n="nav.ositran">OSITRAN</a></li><li><a href="info-al-usuario.html" data-nav="info" data-i18n="nav.info">Info al Usuario</a></li><li class="has-sub"><a href="procedimientos.html" data-nav="reclamaciones" data-i18n="nav.reclamaciones">Libro de Reclamaciones</a><button type="button" class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Abrir submenú Libro de Reclamaciones"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="submenu submenu--right"><a href="procedimientos.html" data-sub="procedimientos"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4v4H4zM10 14h4v4h-4zM16 6h4v4h-4zM8 8h8M12 10v4"/></svg></i><span><span data-i18n="sub.procedimientos">Procedimientos</span><small data-i18n="subd.procedimientos">Cómo presentar un reclamo</small></span></a><a href="libro-de-reclamaciones.html" data-sub="libro"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3V5z"/><path d="M8 9h7M8 13h5"/></svg></i><span><span data-i18n="sub.libro">Libro de Reclamaciones</span><small data-i18n="subd.libro">Formato oficial</small></span></a><a href="consultar-expediente.html" data-sub="expediente"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></i><span><span data-i18n="sub.expediente">Consultar expediente</span><small data-i18n="subd.expediente">Seguimiento de tu reclamo</small></span></a><a href="registro-de-reclamos.html" data-sub="registro"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></i><span><span data-i18n="sub.registro">Registro de Reclamos</span><small data-i18n="subd.registro">Consulta oficial</small></span></a></div></li><li><a href="contactenos.html" data-nav="contacto" data-i18n="nav.contacto">Contáctenos</a></li></ul>
+        </nav>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+      <span class="nav__progress" id="navProgress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <!-- MENÚ MÓVIL (FV-18) · Angular: mat-sidenav -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__shade" data-close-drawer></div>
+    <aside class="drawer__panel" aria-label="Menú">
+      <div class="drawer__top">
+        <img src="assets/logo-fvca.png" alt="Ferrovías Central Andina S.A." class="brand-logo" />
+        <button class="drawer__close" type="button" aria-label="Cerrar menú" data-close-drawer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <ul class="drawer__menu"><li><a href="index.html" style="--i:0" data-i18n="nav.inicio">Inicio</a></li><li><a href="quienes-somos.html" style="--i:1" data-i18n="nav.quienes">¿Quiénes somos?</a></li><li><a href="historia.html" style="--i:2" data-i18n="nav.historia">Historia</a></li><li><a href="galeria.html" style="--i:3" data-i18n="nav.galeria">Galería</a></li><li class="drawer__has-sub"><button type="button" style="--i:4" aria-expanded="false"><span data-i18n="nav.publicaciones">Publicaciones</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="drawer__sub"><ul><li><a href="contratos.html" data-i18n="sub.contratos">Contratos</a></li><li><a href="reglamentos.html" data-i18n="sub.reglamentos">Reglamentos aprobados</a></li><li><a href="tarifarios.html" data-i18n="sub.tarifarios">Tarifarios</a></li><li><a href="modificaciones.html" data-i18n="sub.modificaciones">Modificaciones</a></li><li><a href="convocatorias.html" data-i18n="sub.convocatorias">Convocatorias</a></li></ul></div></li><li class="drawer__has-sub"><button type="button" style="--i:5" aria-expanded="false"><span data-i18n="nav.proyectos">Proyectos</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="drawer__sub"><ul><li><a href="proyectos.html?v=P%C3%BAblico" data-i18n="sub.prj-pub">Proyectos públicos</a></li><li><a href="proyectos.html?v=Privado" data-i18n="sub.prj-priv">Proyectos privados</a></li></ul></div></li><li><a href="tren-de-cercanias.html" style="--i:6" data-i18n="nav.cercanias">Tren de Cercanías</a></li><li><a href="ositran.html" style="--i:7" data-i18n="nav.ositran">OSITRAN</a></li><li><a href="info-al-usuario.html" style="--i:8" data-i18n="nav.info">Info al Usuario</a></li><li class="drawer__has-sub"><button type="button" style="--i:9" aria-expanded="false"><span data-i18n="nav.reclamaciones">Libro de Reclamaciones</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="drawer__sub"><ul><li><a href="procedimientos.html" data-i18n="sub.procedimientos">Procedimientos</a></li><li><a href="libro-de-reclamaciones.html" data-i18n="sub.libro">Libro de Reclamaciones</a></li><li><a href="consultar-expediente.html" data-i18n="sub.expediente">Consultar expediente</a></li><li><a href="registro-de-reclamos.html" data-i18n="sub.registro">Registro de Reclamos</a></li></ul></div></li><li><a href="contactenos.html" style="--i:10" data-i18n="nav.contacto">Contáctenos</a></li><li><a href="buzon-de-denuncias.html" style="--i:11" class="is-active" data-i18n="top.report">Buzón de Denuncias</a></li></ul>
+      <div class="drawer__foot">
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" class="is-active" data-lang="es">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="btn btn--gold" data-intranet><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Intranet</span></button>
+        <p>Tel. (01) 390-5858 anx. 202 · mesadepartesfvca@fcca.com.pe</p>
+      </div>
+    </aside>
+  </div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="page-hero__bg"><img src="assets/fotos/hero-estacion.jpg" alt="" /></div>
+      <svg class="page-hero__zz" viewBox="0 0 620 160" aria-hidden="true"><path pathLength="1" d="M0 150 H120 L200 120 L150 95 L250 70 L200 48 L320 28 H620" /><path d="M0 156 H130 L212 124 L162 99 L262 74 L212 52 L332 33 H620" /></svg>
+      <div class="container">
+        <nav class="crumbs" aria-label="Estás aquí"><span class="sr-only">Estás aquí:</span><a href="index.html" class="crumbs__home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg><span data-i18n="nav.inicio">Inicio</span></a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page" data-i18n="top.report">Buzón de Denuncias</span></nav>
+        <h1 class="page-hero__title" data-split data-i18n="top.report">Buzón de Denuncias</h1>
+        <p class="page-hero__lead" data-i18n="b.lead">Valoramos tus denuncias, quejas, sugerencias y comentarios.</p>
+      </div>
+    </section>
+
+    <section class="section contact">
+      <div class="container contact__grid">
+        <!-- B-01 · FORMULARIO (propuesta sujeta a validación de FVCA)
+             Los envíos llegan a Mensajes recibidos › pestaña Buzón de Denuncias (acceso restringido) -->
+        <form class="fform reveal" id="buzonForm" novalidate data-block="B-01">
+          <fieldset class="ff ff--wide"><legend><span data-i18n="b.type">Tipo</span> *</legend><div class="chip-radios"><label class="chip-radio"><input type="radio" name="tipo" value="Denuncia" checked required /><span data-i18n="b.t0">Denuncia</span></label><label class="chip-radio"><input type="radio" name="tipo" value="Queja" required /><span data-i18n="b.t1">Queja</span></label><label class="chip-radio"><input type="radio" name="tipo" value="Sugerencia" required /><span data-i18n="b.t2">Sugerencia</span></label><label class="chip-radio"><input type="radio" name="tipo" value="Comentario" required /><span data-i18n="b.t3">Comentario</span></label></div></fieldset>
+          <label class="fcheck fcheck--anon"><input type="checkbox" name="anonimo" id="anon" /><span data-i18n="b.anon">Deseo enviarla de forma anónima</span></label>
+          <div class="fgrid" id="whoFields">
+            <label class="ff"><span><span data-i18n="b.name">Nombres y apellidos</span> *</span><input name="nombre" maxlength="200" autocomplete="name" required /><small class="ff__err"></small></label>
+            <label class="ff"><span><span data-i18n="f.c">Correo electrónico</span> *</span><input type="email" name="correo" autocomplete="email" required /><small class="ff__err"></small></label>
+          </div>
+          <div class="fgrid">
+            <label class="ff ff--wide"><span><span data-i18n="b.desc">Descripción</span> *</span><textarea name="descripcion" rows="7" maxlength="2000" required></textarea>
+              <small class="ff__count"><b data-count-for="descripcion">0</b> / 2,000</small><small class="ff__err"></small></label>
+            <div class="ff ff--wide"><span data-i18n="b.file">Adjuntar archivo (opcional, máx. 10 MB)</span>
+              <label class="ffile"><input type="file" name="archivo" id="bFile" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.5 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg><span id="bFileName" data-i18n="b.files">Seleccionar archivo</span></label><small class="ff__err" id="bFileErr"></small></div>
+          </div>
+          <label class="fcheck"><input type="checkbox" name="politica" required /><span data-i18n="f.p">Acepto la <a href="#">Política de Tratamiento de Datos Personales</a></span></label>
+          <small class="ff__err" data-err-for="politica"></small>
+          <button type="submit" class="btn btn--gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span data-i18n="b.send">Enviar</span></button>
+          <div class="fdone" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><h3 data-i18n="b.dh">Recibimos tu envío</h3><p data-i18n="b.dp">Guarda tu código de seguimiento:</p>
+            <b class="fdone__code num" id="bCode"></b>
+            <button type="button" class="btn btn--outline btn--sm" data-form-again data-i18n="b.ag">Hacer otro envío</button></div>
+        </form>
+        <div class="contact__side">
+          <div class="trust reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><p data-i18n="b.trust">Tu envío llega solo al personal autorizado de FVCA. Si eliges el envío anónimo no te pediremos datos personales.</p></div>
+          <aside class="channels reveal" data-block="B-02">
+          <h2 data-i18n="ch.h">Canales de atención</h2>
+          <ul>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><span><small data-i18n="ch.tel">Teléfono</small><a href="tel:+5113905858">(01) 390-5858 anx. 202</a></span></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></i><span><small data-i18n="ch.mail">Correo</small><a href="mailto:mesadepartesfvca@fcca.com.pe">mesadepartesfvca@fcca.com.pe</a></span></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><span><small data-i18n="ch.web">Página web</small>www.ferroviasperu.com.pe</span></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><small data-i18n="top.mp">Mesa de Partes:</small>Av. Circunvalación del Golf Los Incas 170, int. 302, Edificio More, Santiago de Surco, Lima</span></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><small data-i18n="footer.hours">Horario</small><span data-i18n="top.hours">Lun–Vie 8:30–17:00</span></span></li>
+          </ul>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER (global) · Configuración general › Footer y redes
+       Angular: app-footer
+       ===================================================== -->
+  <footer class="footer">
+    <div class="footer__rail" aria-hidden="true"></div>
+    <div class="container footer__main">
+      <div class="footer__brand">
+        <img src="assets/logo-fvca.png" alt="Ferrovías Central Andina S.A." class="brand-logo" />
+        <p data-i18n="footer.text">Administramos la infraestructura ferroviaria del Ferrocarril Central, del Callao y Lima a La Oroya, Cerro de Pasco y Huancayo, bajo concesión del Estado peruano.</p>
+      </div>
+      <nav aria-label="Enlaces">
+        <h4 data-i18n="footer.links">Enlaces</h4>
+        <ul class="footer__links">
+          <li><a href="index.html" data-i18n="nav.inicio">Inicio</a></li>
+          <li><a href="quienes-somos.html" data-i18n="nav.quienes">¿Quiénes somos?</a></li>
+          <li><a href="contratos.html" data-i18n="nav.publicaciones">Publicaciones</a></li>
+          <li><a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a></li>
+          <li><a href="tren-de-cercanias.html" data-i18n="nav.cercanias">Tren de Cercanías</a></li>
+          <li><a href="ositran.html">OSITRAN</a></li>
+          <li><a href="contactenos.html" data-i18n="nav.contacto">Contáctenos</a></li>
+          <li><a href="buzon-de-denuncias.html" data-i18n="top.report">Buzón de Denuncias</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4 data-i18n="footer.channels">Canales de atención</h4>
+        <ul class="footer__contact">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+5113905858">(01) 390-5858 anx. 202</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:mesadepartesfvca@fcca.com.pe">mesadepartesfvca@fcca.com.pe</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><span data-i18n="top.mp">Mesa de Partes:</span> Av. Circunvalación del Golf Los Incas 170, int. 302, Edificio More, Santiago de Surco, Lima</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span data-i18n="footer.hours">Horario</span> <span data-i18n="top.hours">Lun–Vie 8:30–17:00</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.follow">Síguenos</h4>
+        <ul class="social">
+          <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+          <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+        </ul>
+        <div class="footer__badges">
+          <a href="libro-de-reclamaciones.html" class="fbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3V5z"/><path d="M8 9h7M8 13h5"/></svg><span><b data-i18n="sub.libro">Libro de Reclamaciones</b><small data-i18n="footer.official">Formato oficial</small></span></a>
+          <a href="ositran.html" class="fbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>OSITRAN</b><small data-i18n="footer.ositran">Supervisión y regulación</small></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom-band">
+      <div class="container footer__bottom">
+        <span>© <span id="year">2026</span> Ferrovías Central Andina S.A. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+        <span data-i18n="footer.demo">Propuesta de diseño V2 · versión para revisión</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Volver arriba (anillo = avance del scroll) -->
+  <button class="totop" id="toTop" type="button" aria-label="Volver arriba">
+    <svg class="totop__ring" viewBox="0 0 44 44" aria-hidden="true"><rect class="bg" x="1.5" y="1.5" width="41" height="41" rx="6"/><rect class="fg" id="toTopRing" x="1.5" y="1.5" width="41" height="41" rx="6" pathLength="1"/></svg>
+    <svg class="totop__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <!-- Scripts globales: i18n → invitados (Proyectos) → intranet → visor → main → entidades; luego los de la página -->
+  <script src="js/i18n.js?v=2026.12.10b"></script>
+  <script src="js/invitados.js?v=2026.12.10b"></script>
+  <script src="js/gr-auth.js?v=2026.12.10b"></script>
+  <script src="js/intranet.js?v=2026.12.10b"></script>
+  <script src="js/visor.js?v=2026.12.10b"></script>
+  <script src="js/main.js?v=2026.12.10b"></script>
+  <script src="js/entidades.js?v=2026.12.10b"></script>
+  <script src="js/formularios.js?v=2026.12.10b"></script>
+</body>
+</html>

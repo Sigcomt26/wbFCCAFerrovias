@@ -1,0 +1,124 @@
+/* =========================================================
+   institucional.css → ¿QUIÉNES SOMOS? (FV-02), HISTORIA (FV-03),
+   GALERÍA (FV-04) y VISTA AMPLIADA (FV-04b)
+   Angular: AboutComponent, HistoryComponent, GalleryComponent
+   ========================================================= */
+
+/* ---------- Q-01 · Presentación ---------- */
+.intro__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+.intro .lead { margin: 22px 0 14px; }
+.intro p + p { color: var(--c-ink-2); }
+.keyfacts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 32px; border-top: 2px solid var(--c-ink); }
+.keyfacts li { padding: 18px 14px 0 0; }
+.keyfacts li + li { padding-left: 14px; border-left: 1px solid var(--c-line); }
+.keyfacts b { display: block; font: 600 1.7rem/1 var(--f-mono); letter-spacing: -.04em; color: var(--c-maroon); }
+.keyfacts span { font-size: .76rem; color: var(--c-muted); }
+/* Imagen con marco dorado desplazado */
+.intro__img { position: relative; }
+.intro__img::before { content: ''; position: absolute; inset: 22px -18px -18px 22px; z-index: -1; border-radius: var(--radius); background: var(--c-gold); }
+.intro__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-md); }
+.intro__img figcaption { position: absolute; left: 16px; bottom: 16px; padding: 6px 12px; border-radius: 3px; background: var(--c-wine); color: #fff; font: 600 .74rem var(--f-display); }
+
+/* ---------- Q-02 / Q-03 · Misión y Visión ---------- */
+.mv__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mvcard { position: relative; padding: 38px 34px 34px; border-radius: var(--radius); background: #fff; border: 1px solid var(--c-line); overflow: hidden; }
+.mvcard__n { position: absolute; right: 20px; top: 8px; font: 600 5.5rem/1 var(--f-mono); color: var(--c-gold-soft); }
+.mvcard i { position: relative; width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 18px; border-radius: 8px; background: var(--c-maroon); }
+.mvcard svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+.mvcard h3 { position: relative; font: 700 1.6rem var(--f-display); color: var(--c-maroon); margin-bottom: 10px; }
+.mvcard p { position: relative; color: var(--c-ink-2); font-size: 1.02rem; max-width: 46ch; }
+
+/* ---------- Q-04 · Pilares (mismo componente que Inicio) ---------- */
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pillar { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 26px 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--c-line); box-shadow: var(--shadow-sm); transition: transform .45s var(--ease), box-shadow .45s; }
+.pillar:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+.pillar i { width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 8px; border-radius: 8px; background: var(--c-gold-soft); }
+.pillar svg { width: 23px; height: 23px; fill: none; stroke: var(--c-maroon); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pillar b { font: 700 1.1rem var(--f-display); }
+.pillar span { font-size: .9rem; color: var(--c-ink-2); }
+
+/* ---------- H-01 · Línea de tiempo alternada ---------- */
+.miles { position: relative; display: grid; gap: 0; max-width: 1040px; margin-inline: auto; padding-block: 10px; }
+/* Escritorio: las tarjetas se intercalan (izquierda / derecha) sin dejar huecos */
+.mile + .mile { margin-top: -54px; }
+.miles__rail { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--c-line); border-radius: 2px; }
+.miles__rail i { display: block; width: 100%; height: 0; background: var(--c-gold); box-shadow: 0 0 12px rgba(220, 176, 0, .8); }
+.mile { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.mile__dot { position: absolute; left: 50%; top: 34px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #fff; border: 3px solid var(--c-line); z-index: 1; transition: background .4s, border-color .4s, transform .4s var(--ease); }
+.mile.is-lit .mile__dot { background: var(--c-maroon); border-color: var(--c-gold); transform: scale(1.15); }
+.mile__card { grid-column: 1; margin-right: 46px; display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; padding: 14px; border-radius: var(--radius); background: #fff; border: 1px solid var(--c-line); box-shadow: var(--shadow-sm); transition: box-shadow .4s, transform .4s var(--ease); }
+.mile:nth-child(odd) .mile__card { grid-column: 2; margin: 0 0 0 46px; }   /* (el 1.º hijo es el riel) */
+.mile__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.mile__card figure { aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; }
+.mile__card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.mile__card:hover img { transform: scale(1.06); }
+.mile time { font: 600 1.6rem/1 var(--f-mono); color: var(--c-maroon); letter-spacing: -.03em; }
+.mile h3 { font: 700 1.05rem/1.3 var(--f-display); margin: 6px 0 4px; }
+.mile p { font-size: .86rem; color: var(--c-ink-2); }
+.mile--now .mile__card { background: var(--c-gold); border-color: var(--c-gold); }
+.mile--now time { color: var(--c-ink); }
+
+/* ---------- FV-04 · Galería ---------- */
+.albums { display: flex; gap: 0; flex-wrap: wrap; margin-bottom: 30px; border: 1px solid rgba(33, 24, 25, .2); border-radius: var(--radius-sm); width: max-content; max-width: 100%; overflow: hidden; background: #fff; }
+.albums button { padding: 11px 20px; font: 600 .82rem var(--f-display); color: var(--c-ink-2); transition: background .3s, color .3s; }
+.albums button + button { border-left: 1px solid var(--c-line); }
+.albums button:hover { background: var(--c-cream); color: var(--c-ink); }
+.albums button.is-active { background: var(--c-gold); color: var(--c-ink); }
+.ggrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.gitem { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .6s var(--ease); transition-delay: var(--d, 0s); }
+.gitem.is-in { opacity: 1; transform: none; }
+.gitem button { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
+.gitem img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease), filter .4s; }
+.gitem__zoom { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(59, 15, 15, .45); opacity: 0; transition: opacity .35s; }
+.gitem__zoom svg { width: 44px; height: 44px; padding: 10px; border-radius: 6px; background: var(--c-gold); fill: none; stroke: var(--c-ink); stroke-width: 2.2; stroke-linecap: round; transform: scale(.7); transition: transform .45s var(--ease); }
+.gitem button:hover img { transform: scale(1.07); }
+.gitem button:hover .gitem__zoom, .gitem button:focus-visible .gitem__zoom { opacity: 1; }
+.gitem button:hover .gitem__zoom svg { transform: none; }
+.gitem p { margin-top: 10px; font: 500 .84rem var(--f-display); color: var(--c-ink-2); }
+
+/* ---------- FV-04b · Vista ampliada ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 500; display: grid; grid-template-columns: 80px 1fr 80px; grid-template-rows: 1fr auto; align-items: center; padding: 60px 10px 18px; background: rgba(24, 7, 7, .96); opacity: 0; transition: opacity .3s; }
+.lightbox.is-open { opacity: 1; }
+.lightbox__fig { grid-column: 2; display: flex; flex-direction: column; align-items: center; min-height: 0; height: 100%; justify-content: center; }
+.lightbox__fig img { max-width: 100%; max-height: calc(100vh - 230px); border-radius: 6px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8); }
+.lightbox__fig img.is-in { animation: lbIn .5s var(--ease); }
+@keyframes lbIn { from { opacity: 0; transform: scale(.97); } }
+.lightbox figcaption { display: flex; justify-content: space-between; gap: 20px; width: min(900px, 100%); margin-top: 14px; color: rgba(255, 255, 255, .85); font: 500 .9rem var(--f-display); }
+.lightbox figcaption b { color: var(--c-gold); font-weight: 500; }
+.lightbox__nav { width: 54px; height: 54px; justify-self: center; display: grid; place-items: center; border-radius: 6px; background: rgba(255, 255, 255, .08); transition: background .3s; }
+.lightbox__nav:hover { background: var(--c-gold); }
+.lightbox__nav svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lightbox__nav:hover svg { stroke: var(--c-ink); }
+.lightbox__x { position: absolute; top: 14px; right: 18px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 6px; background: rgba(255, 255, 255, .08); transition: background .3s, transform .4s var(--ease); }
+.lightbox__x:hover { background: var(--c-maroon); transform: rotate(90deg); }
+.lightbox__x svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; }
+.lightbox__thumbs { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: center; overflow-x: auto; padding: 4px; }
+.lightbox__thumbs button { width: 84px; height: 56px; flex: none; border-radius: 4px; overflow: hidden; opacity: .45; outline: 2px solid transparent; transition: opacity .3s, outline-color .3s; }
+.lightbox__thumbs button:hover { opacity: .85; }
+.lightbox__thumbs button.is-active { opacity: 1; outline-color: var(--c-gold); }
+.lightbox__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .intro__grid { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .ggrid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .keyfacts { grid-template-columns: 1fr 1fr; }
+  .keyfacts li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .mv__grid { grid-template-columns: 1fr; }
+  .miles__rail { left: 11px; }
+  .mile { grid-template-columns: 1fr; }
+  .mile + .mile { margin-top: 18px; }
+  .mile__dot { left: 11px; }
+  .mile__card, .mile:nth-child(odd) .mile__card { grid-column: 1; margin: 0 0 0 40px; grid-template-columns: 1fr; }
+  .ggrid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .albums { width: 100%; }
+  .albums button { flex: 1 1 auto; padding: 10px 12px; }
+  .lightbox { grid-template-columns: 1fr; padding-inline: 10px; }
+  .lightbox__fig { grid-column: 1; }
+  .lightbox__nav { position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; }
+  .lightbox__nav--prev { left: 8px; } .lightbox__nav--next { right: 8px; }
+}
+@media (max-width: 480px) { .pillars { grid-template-columns: 1fr; } }

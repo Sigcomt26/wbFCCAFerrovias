@@ -1,0 +1,84 @@
+/* =========================================================
+   formularios.css → CONTÁCTENOS (FV-14) y BUZÓN DE DENUNCIAS (FV-15)
+   Campos con etiqueta arriba, borde de 1.5 px y foco dorado.
+   Angular Material: mat-form-field appearance="outline" con el tema FVCA
+   (foco = primary dorado + contorno tinta), mat-error, mat-checkbox,
+   mat-radio-group (Tipo del buzón como chips).
+   ========================================================= */
+.contact__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(30px, 5vw, 64px); align-items: start; }
+.fform { position: relative; padding: clamp(26px, 4vw, 40px); border-radius: var(--radius); background: #fff; border: 1px solid var(--c-line); box-shadow: var(--shadow-sm); border-top: 4px solid var(--c-gold); }
+.fform .title { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 24px; }
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-bottom: 14px; }
+.ff { display: grid; gap: 6px; align-content: start; border: 0; }
+.ff--wide { grid-column: 1 / -1; }
+.ff > span, .ff legend { font: 600 .8rem var(--f-display); color: var(--c-ink-2); }
+.ff em { font-style: normal; font-weight: 400; color: var(--c-muted); }
+.ff input, .ff select, .ff textarea { width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1.5px solid rgba(33, 24, 25, .2); background: #fff; font: 400 .95rem var(--f-body); outline: none; transition: border-color .25s, box-shadow .25s; }
+.ff input, .ff select { height: 48px; padding-block: 0; }
+.ff textarea { resize: vertical; min-height: 130px; }
+.ff input:hover, .ff select:hover, .ff textarea:hover { border-color: rgba(33, 24, 25, .4); }
+.ff input:focus, .ff select:focus, .ff textarea:focus { border-color: var(--c-ink); box-shadow: 0 0 0 3px var(--c-gold); }
+.ff.is-invalid input, .ff.is-invalid select, .ff.is-invalid textarea { border-color: var(--c-maroon); background: #fffafa; }
+.ff__err { min-height: 0; font-size: .76rem; font-weight: 600; color: var(--c-maroon); }
+.ff__err:empty { display: none; }
+.ff__count { justify-self: end; font: 500 .72rem var(--f-mono); color: var(--c-muted); }
+
+.fcheck { display: flex; align-items: flex-start; gap: 10px; margin: 6px 0 4px; font-size: .88rem; color: var(--c-ink-2); cursor: pointer; }
+.fcheck input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--c-maroon); flex: none; }
+.fcheck a { color: var(--c-maroon); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.fform > .ff__err { display: block; margin-bottom: 6px; }
+.fform > .btn { margin-top: 18px; }
+.btn.is-sending { pointer-events: none; }
+.btn.is-sending svg { animation: sendFly .9s var(--ease) infinite; }
+@keyframes sendFly { 50% { transform: translate(6px, -6px); opacity: 0; } 51% { transform: translate(-6px, 6px); opacity: 0; } }
+.fcheck--anon { margin: 4px 0 18px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--c-paper); }
+
+/* Tipo del buzón: chips de selección única */
+.chip-radios { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.chip-radio { position: relative; }
+.chip-radio input { position: absolute; opacity: 0; }
+.chip-radio span { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: var(--radius-sm); border: 1.5px solid rgba(33, 24, 25, .2); font: 600 .86rem var(--f-display); cursor: pointer; transition: background .25s, border-color .25s; }
+.chip-radio span::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(33, 24, 25, .35); transition: border .25s, background .25s; }
+.chip-radio input:checked + span { background: var(--c-gold); border-color: var(--c-gold); }
+.chip-radio input:checked + span::before { border: 4px solid var(--c-maroon); background: #fff; }
+.chip-radio input:focus-visible + span { outline: 3px solid var(--c-maroon); outline-offset: 2px; }
+#whoFields[hidden] { display: none !important; }
+
+/* Adjuntar archivo */
+.ffile { position: relative; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: var(--radius-sm); border: 1.5px dashed rgba(33, 24, 25, .3); font: 600 .86rem var(--f-display); color: var(--c-ink-2); cursor: pointer; transition: border-color .25s, background .25s; }
+.ffile:hover { border-color: var(--c-maroon); background: var(--c-paper); }
+.ffile input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ffile svg { width: 18px; height: 18px; fill: none; stroke: var(--c-maroon); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Confirmación de envío */
+.fform.is-sent > :not(.fdone) { visibility: hidden; }
+.fdone { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 30px; text-align: center; border-radius: var(--radius); background: #fff; animation: doneIn .6s var(--ease); }
+@keyframes doneIn { from { opacity: 0; transform: scale(.97); } }
+.fdone > span { width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: var(--c-gold); }
+.fdone svg { width: 32px; height: 32px; fill: none; stroke: var(--c-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; animation: tick .6s .25s var(--ease) forwards; }
+@keyframes tick { to { stroke-dashoffset: 0; } }
+.fdone h3 { font: 700 1.5rem var(--f-display); }
+.fdone p { color: var(--c-ink-2); }
+.fdone__code { padding: 10px 18px; border-radius: var(--radius-sm); background: var(--c-wine); color: var(--c-gold); font-size: 1.2rem; letter-spacing: .06em; margin-bottom: 8px; }
+
+/* Canales de atención (K-02 / B-02) */
+.contact__side { display: grid; gap: 18px; }
+.channels { padding: 28px 26px; border-radius: var(--radius); background: var(--c-wine); color: #fff; }
+.channels h2 { font: 700 1.3rem var(--f-display); margin-bottom: 18px; }
+.channels li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+.channels li:first-child { border-top: 0; padding-top: 0; }
+.channels i { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 6px; background: rgba(244, 196, 0, .14); }
+.channels svg { width: 18px; height: 18px; fill: none; stroke: var(--c-gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.channels small { display: block; font: 600 .62rem/1.5 var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
+.channels span { font-size: .9rem; }
+.channels a:hover { color: var(--c-gold); }
+.map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--c-line); aspect-ratio: 4 / 3; background: var(--c-cream); }
+.map { position: relative; }
+.map iframe { position: relative; width: 100%; height: 100%; border: 0; filter: saturate(.85); }
+.map__ph { position: absolute; inset: 0; display: grid; place-content: center; gap: 4px; padding: 20px; text-align: center; font: 600 .86rem var(--f-display); color: var(--c-ink-2); }
+.map__ph small { font: 400 .76rem var(--f-body); color: var(--c-muted); }
+.trust { display: flex; gap: 14px; padding: 18px 20px; border-radius: var(--radius); background: var(--c-gold-soft); border: 1px solid rgba(150, 115, 0, .3); font-size: .88rem; color: #4d3f00; }
+.trust svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--c-maroon); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 1024px) { .contact__grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .fgrid { grid-template-columns: 1fr; } .fform > .btn { width: 100%; } }
