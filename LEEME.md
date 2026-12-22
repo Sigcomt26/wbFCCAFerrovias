@@ -19,7 +19,7 @@ Es **solo diseño** (web pública). La maquetación será en **Angular + Angular
 | `galeria.html` | FV-04 / 04b | Filtro por álbum, grilla, paginador y vista ampliada |
 | `contratos.html` · `reglamentos.html` · `tarifarios.html` · `modificaciones.html` · `convocatorias.html` | FV-05a…e | Públicas · buscador, Año (y Estado en Convocatorias) · adendas/anexos anidados · Ver y Descargar |
 | `proyectos.html` | FV-06 / 06b / 06c | Único menú con candado · sin sesión solo Públicos · con sesión + Privados asignados |
-| `proyecto.html?p=03` | FV-07 / 07b / 07c | Misma plantilla P-01 a P-06 · privado: permisos y Subir documentos · visor |
+| `proyecto.html?p=03` | FV-07 / 07b / 07c | Misma plantilla P-01 a P-06 · público: solo Ver (sin Descargar ni Subir) · privado: permisos y Subir documentos · visor |
 | `tren-de-cercanias.html` | FV-08 | T-01 a T-06 (estructura de proyecto, pública) |
 | `ositran.html` · `info-al-usuario.html` | FV-09 / FV-10 | D-01 texto · D-02 documentos y enlaces |
 | `procedimientos.html` | FV-11 | R-01 texto y 4 pasos · R-02 documentos |
@@ -106,3 +106,7 @@ Libro de Reclamaciones y Registro de Reclamos: se integran **tal cual** (formula
 - Demo: `nmolero` (ambos libros, todo), `jctume` (Atención de Reclamos), `mrojas` (solo FVCA, consulta) · contraseña `sigone2026`.
 - Datos de ejemplo compartidos en `js/reclamos-data.js` (localStorage): lo que se hace en el gestor se ve en *Mi expediente*.
 - Angular: GestorShell (mat-toolbar + mat-sidenav), Bandeja (mat-table + mat-paginator), Expediente (mat-card + mat-dialog), Indicadores.
+
+## Cambios pedidos por el cliente (diciembre 2026)
+- Publicaciones (Contratos, Reglamentos, Tarifarios, Modificaciones, Convocatorias · FVA-12): cada documento tiene acceso «Ver y descargar» o «Solo visualizar». Con «Solo visualizar» no aparece el botón Descargar ni en la lista ni en el visor (`acceso: 'ver'` en `js/publicaciones-data.js`; ejemplos: ct-01b, rg-02, tf-01a, md-02). Que un documento no se vea en la web se controla con el ojo del gestor.
+- Historia (FVA-07): hitos sin límite y con ojo de visibilidad; la línea de tiempo crece según los hitos visibles.
