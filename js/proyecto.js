@@ -1,6 +1,6 @@
 /* =========================================================
    proyecto.js → DETALLE DE PROYECTO · MISMA plantilla fija (P-01 a P-06)
-     · Público  (FV-07): sin acceso · Ver y Descargar siempre · sin zona de carga
+     · Público  (FV-07): sin acceso · SOLO Ver (sin Descargar) · sin zona de carga
      · Privado  (FV-07b): requiere sesión de invitado y que el proyecto esté
        asignado; si no está asignado: "No tienes acceso a este proyecto".
        Permisos del invitado: Ver (siempre) · Descargar (botón) · Cargar (zona
@@ -31,7 +31,7 @@
   const id = new URLSearchParams(location.search).get('p') || '03';
   const P = ALL.find((x) => x.id === id);
   const PRIV = !!P && P.visibilidad === 'Privado';
-  const canDl = () => !PRIV || G.can('descargar');
+  const canDl = () => PRIV && G.can('descargar');   // públicos: solo Ver
   const canUp = () => PRIV && G.can('cargar');
 
   /* ---------- 1. Cabecera y bloques P-01 a P-05 ---------- */
@@ -61,7 +61,7 @@
         (st === 'done' ? 'Completado' : st === 'now' ? 'En curso' : 'Pendiente') + '</small></li>';
     }).join('');
     $('#prjImgs').innerHTML = P.imagenes.map((im, i) => '<button type="button" class="pimg" data-i="' + i + '" aria-label="Ampliar imagen: ' + esc(im.alt) + '"><img src="' + im.src + '" alt="' + esc(im.alt) + '" loading="lazy" /><span>' + esc(im.alt) + '</span></button>').join('');
-    $$('.pimg').forEach((b) => b.addEventListener('click', () => { const im = P.imagenes[+b.dataset.i]; window.FVCA_VIEWER.open({ nombre: im.alt, ext: 'jpg', url: im.src, publico: true }); }));
+    $$('.pimg').forEach((b) => b.addEventListener('click', () => { const im = P.imagenes[+b.dataset.i]; window.FVCA_VIEWER.open({ nombre: im.alt, ext: 'jpg', url: im.src, descargable: canDl() }); }));
   }
 
   /* ---------- 2. Almacén de documentos subidos (IndexedDB con respaldo en memoria) ---------- */
@@ -114,7 +114,7 @@
   }
   $('#docsList').addEventListener('click', (e) => {
     const v = e.target.closest('[data-view]'), d = e.target.closest('[data-dl]');
-    if (v) window.FVCA_VIEWER.open(docs[+v.dataset.view]);
+    if (v) window.FVCA_VIEWER.open(Object.assign({}, docs[+v.dataset.view], { descargable: canDl() }));
     if (d && canDl()) window.FVCA_VIEWER.download(docs[+d.dataset.dl]);
   });
 

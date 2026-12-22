@@ -25,7 +25,8 @@
     dl: SVG('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'), eye: SVG('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
     up: SVG('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>'), search: SVG('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
     back: SVG('<path d="M19 12H5M11 6l-6 6 6 6"/>'), arrow: SVG('<path d="M5 12h14M13 6l6 6-6 6"/>'), x: SVG('<path d="M6 6l12 12M18 6 6 18"/>'),
-    xls: SVG('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13l5 5M14 13l-5 5"/>'), chev: SVG('<path d="m9 6 6 6-6 6"/>')
+    xls: SVG('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13l5 5M14 13l-5 5"/>'), chev: SVG('<path d="m9 6 6 6-6 6"/>'),
+    pen: SVG('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>')
   };
   const pad = (n) => String(n).padStart(2, '0');
   const nowTxt = () => { const d = new Date(); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
@@ -87,9 +88,47 @@
   const libBox = $('#grLibro'), libSel = $('select', libBox);
   libSel.innerHTML = S.libros.map((l) => '<option value="' + l + '">' + esc(R.LIBROS[l].nombre + ' (' + R.LIBROS[l].ente + ')') + '</option>').join('');
   libSel.value = LIB; libBox.dataset.libro = LIB;
-  if (S.libros.length < 2) { libSel.disabled = true; libBox.classList.add('is-single'); }
+
+  /* Panel desplegable propio (el desplegable nativo del navegador sale cuadrado y corta el texto).
+     Accesible como listbox: Enter/Espacio/flechas abren, flechas/Inicio/Fin mueven, Enter elige, Esc cierra. */
+  const libBtn = $('.gr-libro__btn', libBox), libVal = $('#grLibroVal'), libList = $('.gr-libro__list', libBox);
+  const CHECK = '<svg class="gr-libro__check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  libList.innerHTML = S.libros.map((l) => '<li role="option" id="grLib-' + l + '" data-libro="' + l + '" aria-selected="false">' +
+    '<i aria-hidden="true"></i><span><b>' + esc(R.LIBROS[l].nombre) + '</b><small>Libro de Reclamaciones · ' + esc(R.LIBROS[l].ente) + '</small></span>' + CHECK + '</li>').join('');
+  const opts = $$('[role=option]', libList);
+  let act = 0;
+  const paintLib = () => {
+    libVal.textContent = R.LIBROS[LIB].nombre + ' (' + R.LIBROS[LIB].ente + ')';
+    opts.forEach((o) => o.setAttribute('aria-selected', String(o.dataset.libro === LIB)));
+  };
+  const mark = (i) => { act = (i + opts.length) % opts.length; opts.forEach((o, k) => o.classList.toggle('is-act', k === act)); libList.setAttribute('aria-activedescendant', opts[act].id); };
+  const libOpen = (open) => {
+    libList.hidden = !open; libBtn.setAttribute('aria-expanded', String(open)); libBox.classList.toggle('is-open', open);
+    if (open) { mark(Math.max(0, S.libros.indexOf(LIB))); libList.focus(); }
+  };
+  const choose = (l) => {
+    libOpen(false); libBtn.focus();
+    if (l === LIB) return;
+    libSel.value = l; libSel.dispatchEvent(new Event('change'));
+  };
+  paintLib();
+  libBtn.addEventListener('click', (e) => { e.stopPropagation(); if (S.libros.length > 1) libOpen(libList.hidden); });
+  libBtn.addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && S.libros.length > 1) { e.preventDefault(); libOpen(true); } });
+  libList.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) choose(o.dataset.libro); });
+  libList.addEventListener('mousemove', (e) => { const o = e.target.closest('[role=option]'); if (o) mark(opts.indexOf(o)); });
+  libList.addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); mark(act + (k === 'ArrowDown' ? 1 : -1)); }
+    else if (k === 'Home' || k === 'End') { e.preventDefault(); mark(k === 'Home' ? 0 : opts.length - 1); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); choose(opts[act].dataset.libro); }
+    else if (k === 'Escape') { e.preventDefault(); libOpen(false); libBtn.focus(); }
+    else if (k === 'Tab') libOpen(false);
+  });
+  document.addEventListener('click', (e) => { if (!libList.hidden && !e.target.closest('.gr-libro')) libOpen(false); });
+
+  if (S.libros.length < 2) { libSel.disabled = true; libBox.classList.add('is-single'); libBtn.setAttribute('aria-disabled', 'true'); libBtn.removeAttribute('aria-haspopup'); }
   libSel.addEventListener('change', () => {
-    setLib(libSel.value); libBox.dataset.libro = LIB;
+    setLib(libSel.value); libBox.dataset.libro = LIB; paintLib();
     if (PAGE === 'expediente') { location.href = 'bandeja.html?libro=' + LIB; return; }
     history.replaceState(null, '', '?libro=' + LIB);
     draw();
@@ -212,10 +251,21 @@
     const view = rows.slice((F.page - 1) * PER, F.page * PER);
     const kc = (k) => k === 'VENCE' ? all.filter((r) => { const s = semaforo(r); return s && s.sc !== 'ok'; }).length : all.filter((r) => r.estado === k).length;
     const kColor = (k) => k === 'VENCE' ? 'red' : (L.estados[k] || {}).c;
-    const cols = fv ? ['Ticket / código', 'Cliente', 'Materia', '¿Reclamo?', 'Estado', 'Registro', 'Días hábiles', 'Docs', ''] : ['Código', 'Consumidor', 'Tipo', 'Bien o servicio', 'Estado', 'Registro', 'Días hábiles', 'Docs', ''];
+    const cols = fv ? ['Ticket / código', 'Cliente', 'Materia', '¿Reclamo?', 'Estado', 'Registro', 'Días hábiles', 'Docs', 'Acciones'] : ['Código', 'Consumidor', 'Tipo', 'Bien o servicio', 'Estado', 'Registro', 'Días hábiles', 'Docs', 'Acciones'];
     const cell = (r) => fv
       ? ['<b class="mono">' + esc(r.codigo || 'Ticket ' + r.ticket) + '</b>' + (r.codigo ? '<small>Ticket ' + esc(r.ticket) + '</small>' : ''), who(r, r.tipo), esc(r.materia), esc(r.constituye)]
       : ['<b class="mono">' + esc(r.codigo) + '</b>', who(r, r.cliente.correo), esc(r.tipo), esc(r.servicio)];
+    /* Acciones por fila: Ver (siempre) y Atender (solo roles con permiso Editar).
+       Reclamo Cerrado o Anulado: Atender se muestra DESHABILITADO (ya no se edita); queda Ver.
+       Angular: mat-icon-button + matTooltip. */
+    function acts(r) {
+      const url = 'expediente.html?libro=' + LIB + '&id=' + r.id, id = esc(r.codigo || 'Ticket ' + r.ticket);
+      const closed = ['CER', 'NUL'].indexOf(r.estado) > -1, why = r.estado === 'NUL' ? 'Anulado' : 'Cerrado';
+      return '<span class="gr-acts__in"><a class="gr-act gr-act--view" href="' + url + '" aria-label="Ver expediente ' + id + '" data-tip="Ver expediente">' + ICO.eye + '</a>' +
+        (!can('editar') ? '' : closed
+          ? '<span class="gr-act gr-act--edit is-off" role="img" aria-label="Atender no disponible: reclamo ' + why.toLowerCase() + '" data-tip="' + why + ': no editable">' + ICO.pen + '</span>'
+          : '<a class="gr-act gr-act--edit" href="' + url + '&modo=atender" aria-label="Atender ' + id + '" data-tip="Atender">' + ICO.pen + '</a>') + '</span>';
+    }
     function who(r, sub) { return '<span class="gr-who"><span class="gr-who__av">' + esc(ini(r.cliente.nombres)) + '</span><span><b>' + esc(r.cliente.nombres) + '</b><small>' + esc(sub) + '</small></span></span>'; }
     const ini = (n) => String(n).replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g, '').split(' ').filter(Boolean).map((w) => w[0]).slice(0, 2).join('');
     MAIN.innerHTML =
@@ -229,10 +279,10 @@
           '<select class="gr-select" data-f="tipo" aria-label="Tipo"><option value="">Tipo: Todos</option>' + (fv ? ['Reclamo', 'Queja', 'Consulta'] : ['Reclamo', 'Queja']).map((t) => '<option' + (F.tipo === t ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>' +
           '<select class="gr-select" data-f="plazo" aria-label="Plazo">' + [['', 'Plazo: Todos'], ['ok', 'En plazo'], ['vence', 'Por vencer'], ['over', 'Vencidos'], ['none', 'Sin plazo en curso']].map(([v, n]) => '<option value="' + v + '"' + (F.plazo === v ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>' +
         '</div>' +
-        '<div class="gr-table-wrap"><table class="gr-table"><thead><tr>' + cols.map((c) => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' +
+        '<div class="gr-table-wrap"><table class="gr-table"><thead><tr>' + cols.map((c) => '<th' + (c === 'Acciones' ? ' class="gr-th-acts"' : '') + '>' + c + '</th>').join('') + '</tr></thead><tbody>' +
           (view.length ? view.map((r) => '<tr class="gr-row' + (r.estado === 'NUL' ? ' is-null' : '') + '" data-href="expediente.html?libro=' + LIB + '&id=' + r.id + '">' + cell(r).map((c) => '<td>' + c + '</td>').join('') +
             '<td>' + pill(r) + '</td><td class="mono">' + esc(r.registro.split(' ')[0]) + '</td><td>' + daysCell(r) + '</td><td class="mono">' + docsN(r) + '</td>' +
-            '<td><a class="gr-open" href="expediente.html?libro=' + LIB + '&id=' + r.id + '">Abrir' + ICO.chev + '</a></td></tr>').join('')
+            '<td class="gr-td-acts">' + acts(r) + '</td></tr>').join('')
             : '<tr><td colspan="9" class="gr-empty">No hay reclamos con estos filtros.</td></tr>') +
         '</tbody></table></div>' +
         '<div class="gr-foot"><span>' + (fv ? 'Plazos OSITRAN: 2 días hábiles para revisar requisitos (Registrado / Recepcionado) y 15 para resolver (ampliable a 30). Las filas anuladas se muestran en rojo.' : 'Semáforo INDECOPI: verde hasta 10 días hábiles, ámbar de 11 a 13, rojo de 14 a 15 y vencido después de 15. Incluye los reclamos históricos migrados.') + '</span>' +
@@ -288,9 +338,11 @@
       MAIN.innerHTML = '<div class="gr-head"><div><h1>Reclamo no disponible</h1><p>No existe o tu rol no tiene acceso a su libro.</p></div><a class="btn btn--outline btn--sm" href="bandeja.html">' + ICO.back + 'Volver a la bandeja</a></div>';
       return;
     }
-    if (r.libro !== LIB) { setLib(r.libro); libSel.value = LIB; libBox.dataset.libro = LIB; updCount(); }
+    if (r.libro !== LIB) { setLib(r.libro); libSel.value = LIB; libBox.dataset.libro = LIB; paintLib(); updCount(); }
     const fv = r.libro === 'FVCA', L = R.LIBROS[r.libro], st = R.estado(r), s = semaforo(r);
-    const ed = can('editar') ? '' : ' disabled';
+    const locked = ['CER', 'NUL'].indexOf(r.estado) > -1;   // Cerrado o Anulado: el expediente queda en solo lectura
+    const canEd = can('editar') && !locked;
+    const ed = canEd ? '' : ' disabled';
     const field = (lbl, name, val, c, type) => '<label class="gr-f" style="--c:' + (c || 3) + '"><span class="gr-lbl">' + lbl + '</span>' +
       (type === 'area' ? '<textarea class="gr-input" name="' + name + '"' + ed + '>' + esc(val) + '</textarea>' : '<input class="gr-input" name="' + name + '" value="' + esc(val) + '"' + ed + ' />') + '</label>';
     const select = (lbl, name, val, opts, c) => '<label class="gr-f" style="--c:' + (c || 3) + '"><span class="gr-lbl">' + lbl + '</span><select class="gr-select" name="' + name + '"' + ed + '>' +
@@ -352,7 +404,7 @@
         '<div class="gr-tabs" role="tablist" aria-label="Expediente">' + tabs.map((t) => '<button type="button" role="tab" id="tab-' + t[0] + '" aria-controls="pan-' + t[0] + '" aria-selected="' + (TAB === t[0]) + '" tabindex="' + (TAB === t[0] ? 0 : -1) + '" data-tab="' + t[0] + '">' + t[1] + (t[2] !== '' ? '<em>' + t[2] + '</em>' : '') + '</button>').join('') + '</div>' +
         // Panel · datos
         '<div class="gr-pan" role="tabpanel" id="pan-datos" aria-labelledby="tab-datos"' + (TAB === 'datos' ? '' : ' hidden') + '>' +
-          '<section class="gr-card gr-sec"><h2>' + (fv ? 'Datos del cliente' : 'Consumidor reclamante') + (can('editar') ? '<small>Editable</small>' : '<small>Solo lectura para tu rol</small>') + '</h2><div class="gr-grid">' +
+          '<section class="gr-card gr-sec"><h2>' + (fv ? 'Datos del cliente' : 'Consumidor reclamante') + (canEd ? '<small>Editable</small>' : locked ? '<small>Solo lectura: reclamo ' + (r.estado === 'NUL' ? 'anulado' : 'cerrado') + '</small>' : '<small>Solo lectura para tu rol</small>') + '</h2><div class="gr-grid">' +
             (fv ? select('Tipo de documento', 'tipoDoc', c.tipoDoc, ['DNI', 'CE', 'Pasaporte', 'RUC'], 2) + field('N.º de documento', 'doc', c.doc, 2) + select('Sexo', 'sexo', c.sexo, ['Masculino', 'Femenino', 'Otro', '—'], 2) +
                   field('Teléfono móvil', 'movil', c.movil, 2) + field('Correo electrónico', 'correo', c.correo, 4) + field('Nombres y apellidos', 'nombres', c.nombres, 6) +
                   field('Dirección legal', 'direccion', c.direccion, 6) + check('Autoriza ser notificado por correo electrónico', 'autoriza', c.autoriza)
@@ -398,7 +450,7 @@
         '<section class="gr-card gr-side-card gr-side-card--acts"><h3>Siguiente paso</h3>' +
           (acts.length ? '<div class="gr-actions">' + acts.map((a, i) => '<button type="button" class="btn ' + (a[0] === 'NUL' ? 'btn--outline' : i === 0 ? 'btn--gold' : 'btn--outline') + '" data-act="' + a[0] + '">' + esc(a[1]) + (i === 0 && a[0] !== 'NUL' ? ICO.arrow : '') + '</button>').join('') + '</div>'
             : '<p class="gr-noperm">' + (r.estado === 'NUL' ? 'Reclamo anulado: no tiene acciones.' : 'Tu rol no tiene acciones habilitadas en el estado ' + esc(st.n) + '.') + '</p>') +
-          (can('editar') ? '<button type="submit" class="btn btn--outline gr-save">Guardar cambios</button>' : '') +
+          (canEd ? '<button type="submit" class="btn btn--outline gr-save">Guardar cambios</button>' : '') +
           '<p class="gr-side-card__foot">Solo ves los botones que tu rol permite en este estado (' + ALL_ACTIONS[r.libro].length + ' acciones posibles en el libro ' + LIB + '). Cada acción queda en la línea de tiempo y envía los correos de Configuración › Gestor Web › Estados y avisos.</p>' +
         '</section>' +
       '</aside></form>';
@@ -544,9 +596,9 @@
         '</section>' +
       '</div>' +
       '<section class="gr-card"><div class="gr-sec" style="padding-bottom:6px"><h2>Reclamos por vencer</h2></div>' +
-        '<div class="gr-table-wrap"><table class="gr-table"><thead><tr><th>Código</th><th>' + (LIB === 'FVCA' ? 'Cliente' : 'Consumidor') + '</th><th>Estado</th><th>Vence</th><th>Días hábiles</th><th></th></tr></thead><tbody>' +
+        '<div class="gr-table-wrap"><table class="gr-table"><thead><tr><th>Código</th><th>' + (LIB === 'FVCA' ? 'Cliente' : 'Consumidor') + '</th><th>Estado</th><th>Vence</th><th>Días hábiles</th><th class="gr-th-acts">Acciones</th></tr></thead><tbody>' +
           (due.length ? due.map((r) => '<tr><td class="mono"><b>' + esc(r.codigo || 'Ticket ' + r.ticket) + '</b></td><td>' + esc(r.cliente.nombres) + '</td><td>' + pill(r) + '</td>' +
-            '<td class="mono">' + addBiz(parseD(r.registro), semaforo(r).p) + '</td><td>' + daysCell(r) + '</td><td><a class="btn btn--outline btn--sm" href="expediente.html?libro=' + LIB + '&id=' + r.id + '">Abrir</a></td></tr>').join('')
+            '<td class="mono">' + addBiz(parseD(r.registro), semaforo(r).p) + '</td><td>' + daysCell(r) + '</td><td class="gr-td-acts"><span class="gr-acts__in"><a class="gr-act gr-act--view" href="expediente.html?libro=' + LIB + '&id=' + r.id + '" aria-label="Ver expediente ' + esc(r.codigo || 'Ticket ' + r.ticket) + '" data-tip="Ver expediente">' + ICO.eye + '</a></span></td></tr>').join('')
             : '<tr><td colspan="6" class="gr-empty">No hay reclamos por vencer.</td></tr>') +
         '</tbody></table></div></section>';
 
@@ -567,4 +619,9 @@
   }
 
   draw();
+  /* Desde la bandeja con «Atender»: baja al formulario del expediente y enfoca el primer campo editable */
+  if (PAGE === 'expediente' && q.get('modo') === 'atender' && $('#grExp .gr-save')) {
+    const fm = $('#grExp'), f1 = fm && fm.querySelector('input:not([disabled]):not([type=checkbox]), textarea:not([disabled]), select:not([disabled])');
+    if (fm) { fm.scrollIntoView({ block: 'start' }); if (f1) f1.focus({ preventScroll: true }); }
+  }
 })();

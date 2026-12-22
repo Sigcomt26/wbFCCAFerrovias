@@ -3,65 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gestor de Reclamaciones · Ferrovías Central Andina</title>
+  <title>Expediente del reclamo · Gestor de Reclamaciones</title>
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#3b0f0f" />
   <link rel="icon" href="../assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <!-- Copia de presentación: el gestor muestra la pantalla "Estamos trabajando" tras el ingreso -->
-  <style>
-    * { box-sizing: border-box; margin: 0; }
-    body { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #221819; background: #f6f3ee; }
-    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 4vw, 32px); background: #fff; border-bottom: 3px solid #f4c400; }
-    .top img { height: 40px; width: auto; }
-    .user { display: flex; align-items: center; gap: 12px; }
-    .av { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #3b0f0f; color: #f4c400; font: 700 .85rem 'Outfit', sans-serif; }
-    .user b { display: block; font: 600 .9rem 'Outfit', sans-serif; }
-    .user small { font-size: .76rem; color: #7d6f6d; }
-    .out { white-space: nowrap; padding: 9px 14px; border: 1.5px solid #e3dcd3; border-radius: 10px; background: #fff; font: 600 .82rem 'Outfit', sans-serif; color: #b62424; cursor: pointer; }
-    .out:hover { background: #fdeceb; border-color: #b62424; }
-    main { display: grid; place-items: center; padding: 40px 20px; background: radial-gradient(circle at 50% 10%, #fff7d1 0, transparent 55%); }
-    .card { max-width: 620px; padding: 48px 40px; border-radius: 24px; background: #fff; text-align: center; box-shadow: 0 40px 70px -50px rgba(59, 15, 15, .6), 0 0 0 1px rgba(34, 24, 25, .08); }
-    .ico { display: inline-grid; place-items: center; width: 84px; height: 84px; margin-bottom: 22px; border-radius: 24px; background: #3b0f0f; color: #f4c400; }
-    .ico svg { width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 1.6; animation: s 6s linear infinite; }
-    @keyframes s { to { transform: rotate(360deg); } }
-    .eb { font: 700 .74rem 'Outfit', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #b62424; }
-    h1 { margin-top: 10px; font: 800 clamp(1.6rem, 4vw, 2.3rem)/1.15 'Outfit', sans-serif; letter-spacing: -.02em; }
-    p.t { margin-top: 14px; line-height: 1.6; color: #5a4d4c; }
-    .bar { position: relative; height: 6px; max-width: 300px; margin: 28px auto; border-radius: 6px; background: rgba(59, 15, 15, .1); overflow: hidden; }
-    .bar i { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: 6px; background: linear-gradient(90deg, #f4c400, #b62424); animation: b 2.2s ease-in-out infinite; }
-    @keyframes b { 0% { left: -40%; } 100% { left: 100%; } }
-    .web { display: inline-flex; padding: 13px 22px; border-radius: 12px; background: #f4c400; color: #2a1a00; font: 700 .86rem 'Outfit', sans-serif; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
-    @media (max-width: 560px) { .user div, .top img + span { display: none; } .card { padding: 36px 22px; } }
-    @media (prefers-reduced-motion: reduce) { .ico svg, .bar i { animation: none; } }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base.css?v=2026.12.10b" />
+  <link rel="stylesheet" href="../css/gestor.css?v=2026.12.10b" />
 </head>
-<body>
-  <header class="top">
-    <img src="../assets/logo-fvca.png" alt="Ferrovías Central Andina S.A." />
-    <div class="user"><span class="av" id="av">—</span><div><b id="nm">—</b><small id="rl">—</small></div><button type="button" class="out" id="out">Cerrar sesión</button></div>
-  </header>
-  <main>
-    <div class="card">
-      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
-      <p class="eb">Gestor de Reclamaciones</p>
-      <h1>Estamos trabajando en esta sección</h1>
-      <p class="t">Tu ingreso fue correcto. Muy pronto podrás atender aquí los reclamos de los libros de Ferrovías (OSITRAN) y Ferrocarril (INDECOPI) con el nuevo diseño.</p>
-      <div class="bar" aria-hidden="true"><i></i></div>
-      <a class="web" href="../index.html">Ir a la web de Ferrovías</a>
+<!-- GR · Expediente del reclamo. Shell = mat-toolbar + mat-sidenav en Angular -->
+<body class="gr" data-gr="expediente">
+  <header class="gr-top">
+    <button type="button" class="gr-burger" data-gr-menu aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="gr-brand" href="bandeja.html" title="Gestor de Reclamaciones"><img src="../assets/logo-fvca.png" alt="Ferrovías Central Andina S.A." /></a>
+    <!-- Selector de libro: solo los libros marcados en el rol del usuario (SigOne › Roles) -->
+    <!-- Selector de libro (mat-select con panel propio): botón + lista desplegable; el <select> oculto guarda el valor -->
+    <div class="gr-libro" id="grLibro">
+      <small id="grLibroLbl">Libro</small>
+      <button type="button" class="gr-libro__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="grLibroLbl grLibroVal">
+        <i aria-hidden="true"></i><span id="grLibroVal"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul class="gr-libro__list" role="listbox" aria-labelledby="grLibroLbl" tabindex="-1" hidden></ul>
+      <select aria-label="Libro de reclamaciones" hidden></select>
     </div>
-  </main>
+    <span class="gr-top__sp"></span>
+    <!-- Menú del usuario: al hacer clic → Cambiar contraseña y Cerrar sesión (mat-menu) -->
+    <div class="gr-user">
+      <button type="button" class="gr-user__btn" id="grUserBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="grUserMenu">
+        <span class="gr-user__av" id="grAv">—</span><span class="gr-user__txt"><b id="grName">—</b><small id="grRol">—</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="gr-umenu" id="grUserMenu" role="menu" hidden>
+        <div class="gr-umenu__head"><span class="gr-user__av" data-av>—</span><span><b data-name>—</b><small data-user>—</small></span></div>
+        <button type="button" role="menuitem" class="is-out" data-gr-out><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Cerrar sesión</span></button>
+        <p class="gr-umenu__note">La contraseña la restablece el administrador en Intranet › Configuración › Usuarios.</p>
+      </div>
+    </div>
+  </header>
+  <aside class="gr-side" aria-label="Menú del gestor">
+    <p class="gr-side__title"><small>Intranet</small>Gestor de Reclamaciones</p>
+    <h3>Opciones</h3>
+    <nav class="gr-nav">
+      <a href="bandeja.html" data-nav="bandeja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg><span>Bandeja de reclamos</span><em id="grCount">0</em></a>
+      <a href="indicadores.html" data-nav="indicadores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Indicadores</span></a>
+    </nav>
+    <p class="gr-side__note">En el gestor <b>solo se atienden</b> los reclamos. Plazos, feriados, estados, avisos, correos y reenvíos se configuran en la <b>Intranet › Configuración › Gestor Web › Gestor de Reclamaciones</b> (Plazos y feriados, Estados y avisos, Correos y reenvíos; el libro sale del sitio elegido).</p>
+  </aside>
+  <main class="gr-main" id="grMain" aria-live="polite"></main>
+  <div class="gr-toast" id="grToast" role="status"></div>
+  <script src="../js/reclamos-data.js?v=2026.12.10b"></script>
   <script src="../js/gr-auth.js?v=2026.12.10b"></script>
-  <script>
-    (function () {
-      var A = window.FVCA_GR_AUTH, s = A && A.session(true);
-      if (!s) { location.replace('ingreso.html'); return; }
-      document.getElementById('nm').textContent = s.nombre;
-      document.getElementById('rl').textContent = 'Rol: ' + s.rol;
-      document.getElementById('av').textContent = s.nombre.split(' ').map(function (w) { return w[0]; }).slice(0, 2).join('');
-      document.getElementById('out').addEventListener('click', function () { A.logout(); location.href = 'ingreso.html'; });
-    })();
-  </script>
+  <script src="../js/gestor.js?v=2026.12.10b"></script>
 </body>
 </html>

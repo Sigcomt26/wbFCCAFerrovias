@@ -25,7 +25,6 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Estilos: base (tokens) → layout (globales) → página -->
   <link rel="stylesheet" href="css/base.css?v=2026.12.10b" />
-  <link rel="stylesheet" href="css/wip.css" />
   <link rel="stylesheet" href="css/layout.css?v=2026.12.10b" />
   <link rel="stylesheet" href="css/proyectos.css?v=2026.12.10b" />
 </head>
@@ -140,17 +139,54 @@
       </div>
     </section>
 
-    <!-- Copia de presentación: sección en desarrollo -->
-    <section class="wip">
-      <div class="container wip__in">
-        <span class="wip__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
-        <p class="wip__eyebrow" data-i18n="wip.eyebrow">En desarrollo</p>
-        <h2 class="wip__title" data-i18n="wip.title">Estamos trabajando en esta sección</h2>
-        <p class="wip__text"><span data-i18n="wip.text1">Muy pronto podrás ver</span> <b>Tren de Cercanías</b> <span data-i18n="wip.text2">con el nuevo diseño de la web de Ferrovías Central Andina.</span></p>
-        <div class="wip__bar" aria-hidden="true"><i></i></div>
-        <div class="wip__row"><a class="btn btn--gold" href="index.html" data-i18n="wip.home">Volver al inicio</a></div>
+    <!-- =====================================================
+         FV-08 · TREN DE CERCANÍAS — página PÚBLICA con la estructura de un proyecto
+         Bloques T-01 a T-06 · Gestor › Tren de Cercanías (2.2.2.8)
+         ===================================================== -->
+    <section class="section prj">
+      <div class="container prj__grid">
+        <aside class="toc" aria-label="En esta página">
+          <p class="toc__title" data-i18n="prj.toc">En esta página</p>
+          <ol>
+            <li><a href="#resumen" data-i18n="prj.t1">Resumen</a></li><li><a href="#alcance" data-i18n="prj.t2">Alcance</a></li>
+            <li><a href="#incluye" data-i18n="tc.inc">Qué incluye</a></li><li><a href="#etapas" data-i18n="tc.et">Etapas</a></li>
+            <li><a href="#imagenes" data-i18n="prj.t5">Imágenes</a></li><li><a href="#documentos" data-i18n="prj.t6">Documentos</a></li>
+          </ol>
+        </aside>
+        <div class="prj__main">
+          <section class="pblock" id="resumen" data-block="T-01">
+            <div class="pblock__sum">
+              <div><p class="eyebrow" data-i18n="prj.t1">Resumen</p><h2 class="title prj-sub" data-i18n="tc.sub">Un tren para la ciudad</h2>
+                <p class="lead" data-i18n="tc.res">Propuesta de un servicio de trenes de cercanías sobre la vía del Ferrocarril Central en Lima, como alternativa de transporte rápido y seguro para la zona este de la ciudad.</p></div>
+              <dl class="ficha">
+                <div><dt>Entidad</dt><dd>Ferrovías Central Andina S.A.</dd></div><div><dt>Tipo</dt><dd>Transporte de pasajeros</dd></div>
+                <div><dt>Recorrido</dt><dd>Por definir (FVCA)</dd></div><div><dt>Estaciones</dt><dd>Por definir</dd></div>
+                <div><dt>Estado</dt><dd><span class="badge badge--en-estudio">En estudio</span></dd></div><div><dt>Última actualización</dt><dd>15/10/2026</dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="pblock" id="alcance" data-block="T-02">
+            <p class="eyebrow" data-i18n="prj.t2">Alcance</p><h2 class="pblock__h" data-i18n="tc.al">Alcance del proyecto</h2>
+            <ul class="scope"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></i>Servicio de pasajeros de cercanías</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></i>Uso de la vía existente y nuevas estaciones</li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></i>Integración con otros medios de transporte</li></ul>
+          </section>
+          <section class="pblock" id="incluye" data-block="T-03">
+            <p class="eyebrow" data-i18n="tc.inc">Qué incluye</p><h2 class="pblock__h" data-i18n="prj.axes">Ejes del proyecto</h2><div class="axes"><article class="axis reveal" style="--d:0.00s"><span class="axis__n num">01</span><h3>Recorrido y estaciones</h3><p>Trazo urbano y ubicación de las estaciones.</p></article><article class="axis reveal" style="--d:0.08s"><span class="axis__n num">02</span><h3>Material rodante</h3><p>Trenes de pasajeros para servicio urbano.</p></article><article class="axis reveal" style="--d:0.16s"><span class="axis__n num">03</span><h3>Operación</h3><p>Frecuencias, horarios y tarifas.</p></article><article class="axis reveal" style="--d:0.24s"><span class="axis__n num">04</span><h3>Seguridad</h3><p>Cruces, señalización y protocolos.</p></article></div>
+          </section>
+          <section class="pblock" id="etapas" data-block="T-04">
+            <p class="eyebrow" data-i18n="tc.et">Etapas</p><h2 class="pblock__h" data-i18n="prj.steps">¿En qué etapa está?</h2><ol class="steps" style="--progress:0"><li class="step step--now"><span class="step__dot">1</span><b>Estudios</b><small>En curso</small></li><li class="step step--next"><span class="step__dot">2</span><b>Aprobación</b><small>Pendiente</small></li><li class="step step--next"><span class="step__dot">3</span><b>Obras</b><small>Pendiente</small></li><li class="step step--next"><span class="step__dot">4</span><b>Operación</b><small>Pendiente</small></li></ol>
+          </section>
+          <section class="pblock" id="imagenes" data-block="T-05">
+            <p class="eyebrow" data-i18n="prj.t5">Imágenes</p><div class="pimgs"><button type="button" class="pimg" data-img="assets/fotos/hero-lima.jpg" data-alt="Vía férrea en Lima"><img src="assets/fotos/hero-lima.jpg" alt="Vía férrea en Lima" loading="lazy" /><span>Vía férrea en Lima</span></button><button type="button" class="pimg" data-img="assets/galeria/es-03.jpg" data-alt="Andén de referencia"><img src="assets/galeria/es-03.jpg" alt="Andén de referencia" loading="lazy" /><span>Andén de referencia</span></button><button type="button" class="pimg" data-img="assets/galeria/pu-03.jpg" data-alt="Cruce sobre el río Rímac"><img src="assets/galeria/pu-03.jpg" alt="Cruce sobre el río Rímac" loading="lazy" /><span>Cruce sobre el río Rímac</span></button></div>
+          </section>
+          <section class="pblock" id="documentos" data-block="T-06">
+            <p class="eyebrow" data-i18n="prj.t6">Documentos</p><h2 class="pblock__h" data-i18n="prj.docs">Documentos del proyecto</h2>
+            <ul class="docs" data-docs="cercanias"></ul>
+            <p class="docnote"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span data-i18n="doc.note">Los documentos no se traducen: con el sitio en inglés se muestra el mismo documento, salvo que FVCA cargue su versión en inglés.</span></p>
+          </section>
+        </div>
       </div>
     </section>
+
   </main>
 
   <!-- =====================================================
@@ -220,5 +256,8 @@
   <script src="js/visor.js?v=2026.12.10b"></script>
   <script src="js/main.js?v=2026.12.10b"></script>
   <script src="js/entidades.js?v=2026.12.10b"></script>
+  <script src="js/documentos-data.js?v=2026.12.10b"></script>
+  <script src="js/documentos.js?v=2026.12.10b"></script>
+  <script src="js/cercanias.js?v=2026.12.10b"></script>
 </body>
 </html>

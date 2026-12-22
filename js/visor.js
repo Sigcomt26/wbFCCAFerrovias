@@ -2,9 +2,10 @@
    visor.js → VISOR DE DOCUMENTO (FV-07c) · GLOBAL
    - Muestra PDF e imágenes a pantalla completa SIN la barra de descarga
      del navegador (#toolbar=0)
-   - Botón Descargar: en Publicaciones, proyectos públicos, Tren de
-     Cercanías, OSITRAN e Info al Usuario SIEMPRE; en proyectos privados
-     solo si el invitado tiene el permiso Descargar
+   - Botón Descargar: en Publicaciones, Tren de Cercanías, OSITRAN e
+     Info al Usuario SIEMPRE; en proyectos públicos NUNCA (solo Ver); en
+     proyectos privados solo si el invitado tiene el permiso Descargar
+   - doc.descargable (true/false) manda sobre la regla anterior
    - Word / Excel no tienen vista previa en el navegador: se avisa
    - Cierra con X, Esc o clic fuera
    Uso: FVCA_VIEWER.open({ nombre, ext, url, blob, publico })
@@ -37,7 +38,8 @@ window.FVCA_VIEWER = (function () {
   const stage = v.querySelector('#vStage'), dl = v.querySelector('#vDl');
   let lastFocus = null, objUrl = null;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const canDownload = (doc) => doc.publico !== false || (window.FVCA_GUEST && window.FVCA_GUEST.can('descargar'));
+  const canDownload = (doc) => typeof doc.descargable === 'boolean' ? doc.descargable
+    : doc.publico !== false || (window.FVCA_GUEST && window.FVCA_GUEST.can('descargar'));
 
   function open(doc) {
     lastFocus = document.activeElement;

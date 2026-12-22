@@ -25,7 +25,6 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Estilos: base (tokens) → layout (globales) → página -->
   <link rel="stylesheet" href="css/base.css?v=2026.12.10b" />
-  <link rel="stylesheet" href="css/wip.css" />
   <link rel="stylesheet" href="css/layout.css?v=2026.12.10b" />
   <link rel="stylesheet" href="css/oficial.css?v=2026.12.10b" />
 </head>
@@ -130,18 +129,35 @@
   </div>
 
   <main id="main">
+    <div class="header-space"></div>
+    <section class="official">
+      <div class="container">
+        <nav class="crumbs crumbs--dark" aria-label="Estás aquí"><a href="index.html" class="crumbs__home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <a href="procedimientos.html">Libro de Reclamaciones</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Registro de Reclamos</span></nav>
 
-    <!-- Copia de presentación: sección en desarrollo -->
-    <section class="wip">
-      <div class="container wip__in">
-        <span class="wip__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
-        <p class="wip__eyebrow" data-i18n="wip.eyebrow">En desarrollo</p>
-        <h2 class="wip__title" data-i18n="wip.title">Estamos trabajando en esta sección</h2>
-        <p class="wip__text"><span data-i18n="wip.text1">Muy pronto podrás ver</span> <b>Registro de Reclamos</b> <span data-i18n="wip.text2">con el nuevo diseño de la web de Ferrovías Central Andina.</span></p>
-        <div class="wip__bar" aria-hidden="true"><i></i></div>
-        <div class="wip__row"><a class="btn btn--gold" href="index.html" data-i18n="wip.home">Volver al inicio</a></div>
+        <!-- FV-13 · REGISTRO DE RECLAMOS (FORMATO OFICIAL): consulta con sus campos,
+             columnas y botones actuales SIN CAMBIOS. Datos enmascarados de ejemplo -->
+        <div class="of-form" lang="es">
+          <h1 class="of-title">REGISTRO DE RECLAMOS</h1>
+          <article class="of-rec">
+          <header><b>Reclamo 2025-000017</b><span>Fecha de registro: 12/11/2025</span></header>
+          <dl><div><dt>Documento</dt><dd>DNI ****5678</dd></div><div><dt>Usuario</dt><dd>Carlos R. M.</dd></div><div><dt>Teléfono</dt><dd>*****4321</dd></div><div><dt>Materia</dt><dd>Calidad y oportuna prestación de los servicios</dd></div></dl>
+          <p><b>Detalle del Reclamo:</b> Solicitud de información sobre el estado de la vía en el tramo indicado.</p>
+          <p><b>Archivos Adjuntos:</b> sustento.pdf <a href="#" data-of-view>Ver</a> · <a href="#" data-of-view>Descargar</a></p>
+          <table><thead><tr><th>Acciones del reclamo</th><th>Usuario</th><th>Fecha</th></tr></thead><tbody><tr><td>Registro de reclamo</td><td>FVCA</td><td>12/11/2025</td></tr><tr><td>Cierre del reclamo</td><td>FVCA</td><td>28/11/2025</td></tr></tbody></table>
+          <p><b>Estado del reclamo:</b> <span class="of-state">Cerrado</span></p>
+        </article><article class="of-rec">
+          <header><b>Reclamo 2026-000004</b><span>Fecha de registro: 03/02/2026</span></header>
+          <dl><div><dt>Documento</dt><dd>CE ****0912</dd></div><div><dt>Usuario</dt><dd>Ana P. L.</dd></div><div><dt>Teléfono</dt><dd>*****7788</dd></div><div><dt>Materia</dt><dd>Defectos en la información sobre tarifas o condiciones del servicio</dd></div></dl>
+          <p><b>Detalle del Reclamo:</b> Consulta sobre la aplicación del tarifario vigente.</p>
+          <p><b>Archivos Adjuntos:</b> sustento.pdf <a href="#" data-of-view>Ver</a> · <a href="#" data-of-view>Descargar</a></p>
+          <table><thead><tr><th>Acciones del reclamo</th><th>Usuario</th><th>Fecha</th></tr></thead><tbody><tr><td>Registro de reclamo</td><td>FVCA</td><td>03/02/2026</td></tr></tbody></table>
+          <p><b>Estado del reclamo:</b> <span class="of-state">Recepcionado</span></p>
+        </article>
+        </div>
       </div>
     </section>
+
   </main>
 
   <!-- =====================================================
@@ -211,5 +227,6 @@
   <script src="js/visor.js?v=2026.12.10b"></script>
   <script src="js/main.js?v=2026.12.10b"></script>
   <script src="js/entidades.js?v=2026.12.10b"></script>
+  <script src="js/oficial.js?v=2026.12.10b"></script>
 </body>
 </html>

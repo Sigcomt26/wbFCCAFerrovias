@@ -6,7 +6,9 @@
    - Buscador (también busca en adendas) y filtro Año
    - Convocatorias: filtro Estado (Vigentes por defecto · Cerradas · Todas)
      y etiqueta Vigente / Cerrada según la fecha de cierre
-   - Ver (visor sin descarga del navegador) y Descargar: SIEMPRE
+   - Ver (visor sin descarga del navegador): siempre
+   - Descargar: según el acceso de cada documento (FVA-12, pedido del cliente dic. 2026):
+     acceso 'descargar' = Ver y descargar (por defecto) · 'ver' = Solo visualizar (sin botón Descargar)
    Angular: PublicationsComponent (una ruta por categoría: /publicaciones/:cat)
    ========================================================= */
 (function () {
@@ -29,6 +31,8 @@
   const svg = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
   const EYE = 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z';
   const DOWN = 'M12 4v11M7 11l5 5 5-5M5 20h14';
+  // Acceso por documento: 'ver' = Solo visualizar (sin Descargar); sin dato = Ver y descargar
+  const canDl = (d) => d.acceso !== 'ver';
   let index = {};
 
   function row(d, child) {
@@ -40,7 +44,7 @@
       (st ? '<span class="badge badge--' + st + '">' + (st === 'vigente' ? 'Vigente' : 'Cerrada') + '</span>' : '') +
       '<div class="doc__act">' +
         '<button type="button" class="btn btn--outline btn--xs" data-view="' + d.id + '">' + svg(EYE) + '<span>' + T('prj.view', 'Ver') + '</span></button>' +
-        '<button type="button" class="btn btn--gold btn--xs" data-dl="' + d.id + '">' + svg(DOWN) + '<span>' + T('prj.download', 'Descargar') + '</span></button>' +
+        (canDl(d) ? '<button type="button" class="btn btn--gold btn--xs" data-dl="' + d.id + '">' + svg(DOWN) + '<span>' + T('prj.download', 'Descargar') + '</span></button>' : '') +
       '</div></div>';
   }
 
@@ -64,8 +68,8 @@
 
   list.addEventListener('click', (e) => {
     const v = e.target.closest('[data-view]'), dl = e.target.closest('[data-dl]');
-    if (v) window.FVCA_VIEWER.open(Object.assign({ publico: true }, index[v.dataset.view]));
-    if (dl) window.FVCA_VIEWER.download(index[dl.dataset.dl]);
+    if (v) window.FVCA_VIEWER.open(Object.assign({ publico: true }, index[v.dataset.view], { descargable: canDl(index[v.dataset.view]) }));
+    if (dl && canDl(index[dl.dataset.dl])) window.FVCA_VIEWER.download(index[dl.dataset.dl]);
   });
   let t;
   fS.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 250); });

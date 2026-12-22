@@ -25,7 +25,6 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Estilos: base (tokens) → layout (globales) → página -->
   <link rel="stylesheet" href="css/base.css?v=2026.12.10b" />
-  <link rel="stylesheet" href="css/wip.css" />
   <link rel="stylesheet" href="css/layout.css?v=2026.12.10b" />
   <link rel="stylesheet" href="css/oficial.css?v=2026.12.10b" />
 </head>
@@ -130,18 +129,58 @@
   </div>
 
   <main id="main">
+    <div class="header-space"></div>
+    <section class="official">
+      <div class="container">
+        <nav class="crumbs crumbs--dark" aria-label="Estás aquí"><a href="index.html" class="crumbs__home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <a href="procedimientos.html">Libro de Reclamaciones</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Libro de Reclamaciones</span></nav>
 
-    <!-- Copia de presentación: sección en desarrollo -->
-    <section class="wip">
-      <div class="container wip__in">
-        <span class="wip__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
-        <p class="wip__eyebrow" data-i18n="wip.eyebrow">En desarrollo</p>
-        <h2 class="wip__title" data-i18n="wip.title">Estamos trabajando en esta sección</h2>
-        <p class="wip__text"><span data-i18n="wip.text1">Muy pronto podrás ver</span> <b>Libro de Reclamaciones</b> <span data-i18n="wip.text2">con el nuevo diseño de la web de Ferrovías Central Andina.</span></p>
-        <div class="wip__bar" aria-hidden="true"><i></i></div>
-        <div class="wip__row"><a class="btn btn--gold" href="index.html" data-i18n="wip.home">Volver al inicio</a></div>
+        <!-- =====================================================
+             FV-12 · LIBRO DE RECLAMACIONES (FORMATO OFICIAL)
+             Campos, validaciones y funcionamiento actuales SIN CAMBIOS.
+             En inglés se muestra en español. Los reclamos se atienden en el
+             Gestor de Reclamaciones (documento funcional aparte)
+             ===================================================== -->
+        <form class="of-form" id="libroForm" novalidate lang="es">
+          <h1 class="of-title">LIBRO DE RECLAMACIONES</h1>
+
+          <fieldset class="of-block"><legend>1. Información del Usuario</legend>
+            <div class="of-grid">
+              <label>Tipo Documento *<select name="tipodoc" required><option value="">Seleccione</option><option>DNI</option><option>CE</option><option>Pasaporte</option></select></label>
+              <label>N° Documento *<input name="numdoc" required maxlength="15" /></label>
+              <label>Sexo *<select name="sexo" required><option value="">Seleccione</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select></label>
+              <label>Teléfono Móvil *<input name="movil" required maxlength="9" inputmode="numeric" /></label>
+              <label>Nombres *<input name="nombres" required /></label>
+              <label>Apellidos *<input name="apellidos" required /></label>
+              <label class="of-wide">Dirección Legal *<input name="direccion" required /></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="of-block"><legend>2. Notificación por correo electrónico</legend>
+            <label class="of-check"><input type="checkbox" name="autoriza" /> Autorizo ser notificado sobre la respuesta del presente reclamo</label>
+            <div class="of-grid"><label class="of-wide">Correo Electrónico *<input type="email" name="correo" required /></label></div>
+          </fieldset>
+
+          <fieldset class="of-block"><legend>3. Materia del reclamo</legend>
+            <div class="of-grid"><label class="of-wide">Especifique *<select name="especifique" required><option value="">Seleccione</option><option value="1">Facturación y cobro de servicios por uso de la infraestructura</option><option value="2">Condicionamiento de la atención de reclamos al pago previo</option><option value="3">Calidad y oportuna prestación de los servicios</option><option value="4">Daños o pérdidas por negligencia, incompetencia o dolo</option><option value="5">Reclamos derivados de la aplicación del REMA</option><option value="6">Acceso a la infraestructura o limitaciones de acceso individual</option><option value="7">Defectos en la información sobre tarifas o condiciones del servicio</option><option value="8">Prestación del servicio esencial</option><option value="9">Forma de uso de la facilidad esencial y sus efectos</option><option value="10">Libre acceso cuando hay más de una Entidad Prestadora</option><option value="11">Aspecto técnico de los servicios públicos supervisados por OSITRAN</option><option value="12">Desacuerdos sobre el contrato o el mandato de acceso</option><option value="13">No es competencia de la concesionaria</option></select></label></div>
+          </fieldset>
+
+          <fieldset class="of-block"><legend>4. Detalle del Reclamo</legend>
+            <div class="of-grid">
+              <label>Tipo *<select name="tipo" required><option value="">Seleccione</option><option>Reclamo</option><option>Queja</option><option>Consulta</option></select></label>
+              <label>Fecha del evento *<input type="date" name="fecha" required /></label>
+              <label class="of-wide">Descripción *<textarea name="descripcion" rows="5" required></textarea></label>
+              <label class="of-wide">Adjuntar Archivo<input type="file" name="archivo" /></label>
+            </div>
+            <label class="of-check"><input type="checkbox" name="politica" required /> Declaro haber leído y aceptado la <a href="#">Política de Tratamiento de Datos Personales</a></label>
+          </fieldset>
+
+          <p class="of-msg" id="libroMsg" role="alert" hidden></p>
+          <div class="of-actions"><button type="reset" class="of-btn">Limpiar</button><button type="submit" class="of-btn of-btn--primary">Enviar</button></div>
+        </form>
       </div>
     </section>
+
   </main>
 
   <!-- =====================================================
@@ -211,5 +250,6 @@
   <script src="js/visor.js?v=2026.12.10b"></script>
   <script src="js/main.js?v=2026.12.10b"></script>
   <script src="js/entidades.js?v=2026.12.10b"></script>
+  <script src="js/oficial.js?v=2026.12.10b"></script>
 </body>
 </html>

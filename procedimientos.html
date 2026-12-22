@@ -25,7 +25,6 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Estilos: base (tokens) → layout (globales) → página -->
   <link rel="stylesheet" href="css/base.css?v=2026.12.10b" />
-  <link rel="stylesheet" href="css/wip.css" />
   <link rel="stylesheet" href="css/layout.css?v=2026.12.10b" />
   <link rel="stylesheet" href="css/documentos.css?v=2026.12.10b" />
 </head>
@@ -140,17 +139,22 @@
       </div>
     </section>
 
-    <!-- Copia de presentación: sección en desarrollo -->
-    <section class="wip">
-      <div class="container wip__in">
-        <span class="wip__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
-        <p class="wip__eyebrow" data-i18n="wip.eyebrow">En desarrollo</p>
-        <h2 class="wip__title" data-i18n="wip.title">Estamos trabajando en esta sección</h2>
-        <p class="wip__text"><span data-i18n="wip.text1">Muy pronto podrás ver</span> <b>Procedimientos</b> <span data-i18n="wip.text2">con el nuevo diseño de la web de Ferrovías Central Andina.</span></p>
-        <div class="wip__bar" aria-hidden="true"><i></i></div>
-        <div class="wip__row"><a class="btn btn--gold" href="index.html" data-i18n="wip.home">Volver al inicio</a></div>
+    <!-- R-01 · TEXTO Y PASOS · R-02 · DOCUMENTOS · Gestor 2.2.2.7 -->
+    <section class="section">
+      <div class="container">
+        <div data-block="R-01">
+          <p class="lead reveal" data-i18n="rc.intro">Puedes presentar tu reclamo de forma virtual en el Libro de Reclamaciones o en nuestra Mesa de Partes. FVCA lo atiende conforme al Reglamento de Atención de Reclamos y Solución de Controversias de OSITRAN.</p>
+          <ol class="psteps"><li class="pstep reveal" style="--d:0.00s"><span class="pstep__n num">01</span><b data-i18n="rc.s0">Registra tu reclamo</b><span data-i18n="rc.s0d">En el Libro de Reclamaciones virtual o en Mesa de Partes.</span></li><li class="pstep reveal" style="--d:0.10s"><span class="pstep__n num">02</span><b data-i18n="rc.s1">Recibe tu código</b><span data-i18n="rc.s1d">Te enviamos el número de reclamo para su seguimiento.</span></li><li class="pstep reveal" style="--d:0.20s"><span class="pstep__n num">03</span><b data-i18n="rc.s2">Evaluación</b><span data-i18n="rc.s2d">FVCA evalúa el reclamo dentro de los plazos de la normativa.</span></li><li class="pstep reveal" style="--d:0.30s"><span class="pstep__n num">04</span><b data-i18n="rc.s3">Respuesta</b><span data-i18n="rc.s3d">Recibes la respuesta por el medio que autorizaste.</span></li></ol>
+        </div>
+        <div data-block="R-02"><h2 class="pblock__h" data-i18n="prj.t6">Documentos</h2><ul class="docs" data-docs="procedimientos"></ul></div>
+        <div class="proc__btns">
+          <a href="libro-de-reclamaciones.html" class="btn btn--gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3V5z"/><path d="M8 9h7M8 13h5"/></svg><span data-i18n="rc.b1">Ir al Libro de Reclamaciones</span></a>
+          <a href="registro-de-reclamos.html" class="btn btn--outline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span data-i18n="rc.b2">Consultar Registro de Reclamos</span></a>
+        </div>
+        <p class="docnote"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span data-i18n="doc.note">Los documentos no se traducen: con el sitio en inglés se muestra el mismo documento, salvo que FVCA cargue su versión en inglés.</span></p>
       </div>
     </section>
+
   </main>
 
   <!-- =====================================================
@@ -220,5 +224,7 @@
   <script src="js/visor.js?v=2026.12.10b"></script>
   <script src="js/main.js?v=2026.12.10b"></script>
   <script src="js/entidades.js?v=2026.12.10b"></script>
+  <script src="js/documentos-data.js?v=2026.12.10b"></script>
+  <script src="js/documentos.js?v=2026.12.10b"></script>
 </body>
 </html>

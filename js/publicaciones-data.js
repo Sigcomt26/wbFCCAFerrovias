@@ -3,6 +3,7 @@
    Tarifarios, Modificaciones y Convocatorias (Gestor › Documentos publicados 2.2.2.10)
    - hijos: adendas / anexos anidados bajo el documento principal
    - cierre (Convocatorias): define si es Vigente o Cerrada
+   - acceso: 'descargar' (Ver y descargar, por defecto) o 'ver' (Solo visualizar, sin Descargar) · FVA-12
    GENERADO · contenido de EJEMPLO (V2). En Angular estos datos
    llegan del API del Gestor Web Ferrovías.
    ========================================================= */
@@ -33,6 +34,7 @@ window.FVCA_PUBS = {
      },
      {
       "id": "ct-01b",
+      "acceso": "ver",
       "nombre": "ADENDA N.º 2",
       "meta": "PDF · 2021",
       "ext": "pdf",
@@ -101,6 +103,7 @@ window.FVCA_PUBS = {
    },
    {
     "id": "rg-02",
+    "acceso": "ver",
     "nombre": "Reglamento de Tarifas",
     "meta": "PDF · Aprobado 2020",
     "ext": "pdf",
@@ -148,6 +151,7 @@ window.FVCA_PUBS = {
     "hijos": [
      {
       "id": "tf-01a",
+      "acceso": "ver",
       "nombre": "Memoria de cálculo",
       "meta": "PDF · 2026",
       "ext": "pdf",
@@ -208,6 +212,7 @@ window.FVCA_PUBS = {
    },
    {
     "id": "md-02",
+    "acceso": "ver",
     "nombre": "Modificación del Tarifario 2023",
     "meta": "PDF · 2023",
     "ext": "pdf",

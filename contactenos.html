@@ -25,7 +25,6 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Estilos: base (tokens) → layout (globales) → página -->
   <link rel="stylesheet" href="css/base.css?v=2026.12.10b" />
-  <link rel="stylesheet" href="css/wip.css" />
   <link rel="stylesheet" href="css/layout.css?v=2026.12.10b" />
   <link rel="stylesheet" href="css/formularios.css?v=2026.12.10b" />
 </head>
@@ -140,17 +139,50 @@
       </div>
     </section>
 
-    <!-- Copia de presentación: sección en desarrollo -->
-    <section class="wip">
-      <div class="container wip__in">
-        <span class="wip__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
-        <p class="wip__eyebrow" data-i18n="wip.eyebrow">En desarrollo</p>
-        <h2 class="wip__title" data-i18n="wip.title">Estamos trabajando en esta sección</h2>
-        <p class="wip__text"><span data-i18n="wip.text1">Muy pronto podrás ver</span> <b>Contáctenos</b> <span data-i18n="wip.text2">con el nuevo diseño de la web de Ferrovías Central Andina.</span></p>
-        <div class="wip__bar" aria-hidden="true"><i></i></div>
-        <div class="wip__row"><a class="btn btn--gold" href="index.html" data-i18n="wip.home">Volver al inicio</a></div>
+    <section class="section contact">
+      <div class="container contact__grid">
+        <!-- K-01 · FORMULARIO · Al enviar: confirmación, aviso por correo y queda en Mensajes recibidos (2.2.2.15) -->
+        <form class="fform reveal" id="contactForm" novalidate data-block="K-01">
+          <h2 class="title" data-i18n="k.h">Escríbenos</h2>
+          <div class="fgrid">
+            <label class="ff"><span><span data-i18n="f.n">Nombres</span> *</span><input name="nombres" maxlength="100" required autocomplete="given-name" /><small class="ff__err"></small></label>
+            <label class="ff"><span><span data-i18n="f.a">Apellidos</span> *</span><input name="apellidos" maxlength="100" required autocomplete="family-name" /><small class="ff__err"></small></label>
+            <label class="ff"><span><span data-i18n="f.c">Correo electrónico</span> *</span><input type="email" name="correo" required autocomplete="email" /><small class="ff__err"></small></label>
+            <label class="ff"><span><span data-i18n="f.t">Teléfono</span> *</span><input name="telefono" inputmode="numeric" maxlength="15" required autocomplete="tel" data-digits /><small class="ff__err"></small></label>
+            <label class="ff"><span><span data-i18n="f.e">Empresa</span> <em data-i18n="f.op">(opcional)</em></span><input name="empresa" maxlength="150" autocomplete="organization" /><small class="ff__err"></small></label>
+            <!-- Lista de asuntos configurable en Contáctenos y Buzón (2.2.2.9) -->
+            <label class="ff"><span><span data-i18n="f.s">Asunto</span> *</span><select name="asunto" required><option value="" data-i18n="f.sel">Seleccione…</option>
+              <option>Consulta general</option><option>Acceso a la infraestructura</option><option>Publicaciones y tarifarios</option><option>Proyectos</option><option>Mesa de Partes</option><option>Otro</option></select><small class="ff__err"></small></label>
+            <label class="ff ff--wide"><span><span data-i18n="f.m">Mensaje</span> *</span><textarea name="mensaje" rows="6" maxlength="1000" required></textarea>
+              <small class="ff__count"><b data-count-for="mensaje">0</b> / 1,000</small><small class="ff__err"></small></label>
+          </div>
+          <label class="fcheck"><input type="checkbox" name="politica" required /><span data-i18n="f.p">Acepto la <a href="#">Política de Tratamiento de Datos Personales</a></span></label>
+          <small class="ff__err" data-err-for="politica"></small>
+          <button type="submit" class="btn btn--gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span data-i18n="k.send">Enviar mensaje</span></button>
+          <div class="fdone" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><h3 data-i18n="k.dh">¡Mensaje enviado!</h3><p data-i18n="k.dp">Gracias por escribirnos. Te responderemos al correo que registraste.</p>
+            <button type="button" class="btn btn--outline btn--sm" data-form-again data-i18n="k.ag">Enviar otro mensaje</button></div>
+        </form>
+
+        <div class="contact__side">
+          <aside class="channels reveal" data-block="K-02">
+          <h2 data-i18n="ch.h">Canales de atención</h2>
+          <ul>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><span><small data-i18n="ch.tel">Teléfono</small><a href="tel:+5113905858">(01) 390-5858 anx. 202</a></span></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></i><span><small data-i18n="ch.mail">Correo</small><a href="mailto:mesadepartesfvca@fcca.com.pe">mesadepartesfvca@fcca.com.pe</a></span></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><span><small data-i18n="ch.web">Página web</small>www.ferroviasperu.com.pe</span></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><small data-i18n="top.mp">Mesa de Partes:</small>Av. Circunvalación del Golf Los Incas 170, int. 302, Edificio More, Santiago de Surco, Lima</span></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><small data-i18n="footer.hours">Horario</small><span data-i18n="top.hours">Lun–Vie 8:30–17:00</span></span></li>
+          </ul>
+        </aside>
+          <!-- Mapa (necesita conexión a internet) -->
+          <div class="map reveal" data-block="K-02"><p class="map__ph">Mapa · Av. Circunvalación del Golf Los Incas 170, Santiago de Surco<br><small>(se carga con conexión a internet)</small></p>
+            <iframe title="Mapa: Mesa de Partes de FVCA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Av.+Circunvalaci%C3%B3n+del+Golf+Los+Incas+170,+Santiago+de+Surco,+Lima&output=embed"></iframe>
+          </div>
+        </div>
       </div>
     </section>
+
   </main>
 
   <!-- =====================================================
@@ -220,5 +252,6 @@
   <script src="js/visor.js?v=2026.12.10b"></script>
   <script src="js/main.js?v=2026.12.10b"></script>
   <script src="js/entidades.js?v=2026.12.10b"></script>
+  <script src="js/formularios.js?v=2026.12.10b"></script>
 </body>
 </html>

@@ -25,7 +25,6 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Estilos: base (tokens) → layout (globales) → página -->
   <link rel="stylesheet" href="css/base.css?v=2026.12.10b" />
-  <link rel="stylesheet" href="css/wip.css" />
   <link rel="stylesheet" href="css/layout.css?v=2026.12.10b" />
   <link rel="stylesheet" href="css/reclamante.css?v=2026.12.10b" />
 </head>
@@ -130,18 +129,30 @@
   </div>
 
   <main id="main">
+    <div class="header-space"></div>
+    <section class="rc" lang="es">
+      <div class="container rc__in">
+        <nav class="crumbs crumbs--dark" aria-label="Estás aquí"><a href="index.html" class="crumbs__home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <a href="procedimientos.html">Libro de Reclamaciones</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Constancia</span></nav>
 
-    <!-- Copia de presentación: sección en desarrollo -->
-    <section class="wip">
-      <div class="container wip__in">
-        <span class="wip__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
-        <p class="wip__eyebrow" data-i18n="wip.eyebrow">En desarrollo</p>
-        <h2 class="wip__title" data-i18n="wip.title">Estamos trabajando en esta sección</h2>
-        <p class="wip__text"><span data-i18n="wip.text1">Muy pronto podrás ver</span> <b>Reclamo registrado</b> <span data-i18n="wip.text2">con el nuevo diseño de la web de Ferrovías Central Andina.</span></p>
-        <div class="wip__bar" aria-hidden="true"><i></i></div>
-        <div class="wip__row"><a class="btn btn--gold" href="index.html" data-i18n="wip.home">Volver al inicio</a></div>
+        <!-- FV-12b · CONSTANCIA DE REGISTRO: se muestra al enviar el formato oficial -->
+        <article class="rc-card rc-done reveal">
+          <span class="rc-done__ico" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg></span>
+          <p class="eyebrow">Libro de Reclamaciones</p>
+          <h1 class="rc-title">Reclamo registrado</h1>
+          <p class="rc-done__msg" role="status">Reclamo registrado correctamente con el ticket <b>N.º <span id="rcTicket" class="num">000125</span></b>.</p>
+          <div class="rc-done__txt">
+            <p>Anote su número de ticket. Si autorizó la notificación, recibirá en su correo la constancia <b>«Confirmación de recepción de Reclamo FVCA ticket de atención N.º <span data-rc-ticket>000125</span>»</b> con sus datos, la lista de archivos y los enlaces <b>Confirmación de recepción</b> (válido 30 días) y <b>Consultar expediente</b>.</p>
+            <p>Cuando FVCA admite el reclamo se le asigna además un <b>código de reclamo</b> oficial.</p>
+          </div>
+          <div class="rc-actions">
+            <a href="consultar-expediente.html" class="btn btn--gold">Consultar expediente <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="libro-de-reclamaciones.html" class="btn btn--outline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver al Libro de Reclamaciones</a>
+          </div>
+        </article>
       </div>
     </section>
+
   </main>
 
   <!-- =====================================================
@@ -211,5 +222,7 @@
   <script src="js/visor.js?v=2026.12.10b"></script>
   <script src="js/main.js?v=2026.12.10b"></script>
   <script src="js/entidades.js?v=2026.12.10b"></script>
+  <script src="js/reclamos-data.js?v=2026.12.10b"></script>
+  <script src="js/reclamante.js?v=2026.12.10b"></script>
 </body>
 </html>

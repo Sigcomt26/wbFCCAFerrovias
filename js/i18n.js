@@ -15,7 +15,6 @@ window.FVCA_I18N = (function () {
 
   /* Diccionario en inglés (GENERADO desde las plantillas) */
   const EN = {
-    'wip.eyebrow': 'In progress', 'wip.title': 'We are working on this section', 'wip.text1': 'Soon you will see', 'wip.text2': 'with the new design of the Ferrovías Central Andina website.', 'wip.home': 'Back to home',
   "about.lead": "Since 1999, under a concession from the Peruvian State, Ferrovías Central Andina S.A. manages the Central Railway infrastructure: the only standard-gauge track in South America that rises above 4,700 metres.",
   "about.more": "Learn more",
   "about.title": "A company serving the country's <em>connectivity</em>",
